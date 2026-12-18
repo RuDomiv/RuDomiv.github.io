@@ -1,0 +1,36 @@
+---
+/**
+ * Pagina del PPP (Projet Personnel et Professionnel): pestana "Career
+ * Development" del ePortfolio N7. Comparte barra y pie con la portada, que asi
+ * se mantiene ligera. URL: /es/ppp/, /en/ppp/, /fr/ppp/.
+ */
+import Base from '../../../layouts/Base.astro';
+import PppHeader from '../../../components/ppp/PppHeader.astro';
+import Overview from '../../../components/ppp/Overview.astro';
+import Plans from '../../../components/ppp/Plans.astro';
+import Interviews from '../../../components/ppp/Interviews.astro';
+import PppMobility from '../../../components/ppp/PppMobility.astro';
+import Documents from '../../../components/ppp/Documents.astro';
+import References from '../../../components/ppp/References.astro';
+import Contact from '../../../components/Contact.astro';
+import { LOCALES, type Locale } from '../../../i18n/content';
+import { PPP_CONTENT } from '../../../i18n/ppp';
+
+export function getStaticPaths() {
+  return LOCALES.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Locale;
+const t = PPP_CONTENT[lang];
+---
+
+<Base lang={lang} page="ppp" title={t.meta.title} description={t.meta.description}>
+  <PppHeader lang={lang} />
+  <Overview lang={lang} />
+  <Plans lang={lang} />
+  <Interviews lang={lang} />
+  <PppMobility lang={lang} />
+  <Documents lang={lang} />
+  <References lang={lang} />
+  <Contact lang={lang} />
+</Base>

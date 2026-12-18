@@ -3,18 +3,21 @@ import { join } from 'node:path';
 import { LOCALES, type Locale } from './content';
 
 /**
- * Comprueba, en tiempo de compilacion, si el PDF del CV existe en /public.
+ * Comprueba, en tiempo de compilacion, si un archivo existe en /public.
  *
- * El boton de descarga se muestra solo si el archivo esta: publicar un enlace
- * que devuelve 404 en un CV es peor que no ofrecerlo. En cuanto se deje el
- * archivo en su sitio, el boton vuelve solo, sin cambiar nada de codigo.
+ * Los botones de descarga se muestran solo si el archivo esta: publicar un
+ * enlace que devuelve 404 en un CV es peor que no ofrecerlo. En cuanto se deje
+ * el archivo en su sitio, el boton vuelve solo, sin cambiar nada de codigo.
  *
  * Se ejecuta unicamente en el servidor (frontmatter de Astro), nunca en el
  * navegador, por lo que `node:fs` aqui es seguro.
  */
-export function cvIsAvailable(file: string): boolean {
-  return existsSync(join(process.cwd(), 'public', file));
+export function fileIsAvailable(file: string): boolean {
+  return Boolean(file) && existsSync(join(process.cwd(), 'public', file));
 }
+
+/** Alias historico, usado por los componentes anteriores. */
+export const cvIsAvailable = fileIsAvailable;
 
 /** Une un path con el `base` configurado (necesario para GitHub Pages en subcarpeta). */
 export function withBase(path: string): string {
@@ -23,9 +26,17 @@ export function withBase(path: string): string {
   return clean ? `${base}/${clean}` : `${base}/`;
 }
 
-/** URL absoluta-relativa de la home de un idioma: /es/, /en/, /fr/ */
-export function localePath(lang: Locale): string {
-  return withBase(`${lang}/`);
+/** Paginas del sitio, relativas a la raiz de cada idioma. */
+export type PageId = 'home' | 'ppp';
+
+const PAGE_PATHS: Record<PageId, string> = {
+  home: '',
+  ppp: 'ppp/',
+};
+
+/** URL de una pagina en un idioma: /es/, /en/ppp/, /fr/... */
+export function localePath(lang: Locale, page: PageId = 'home'): string {
+  return withBase(`${lang}/${PAGE_PATHS[page]}`);
 }
 
 export function isLocale(value: string): value is Locale {

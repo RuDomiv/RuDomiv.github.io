@@ -4,31 +4,36 @@ import 'lenis/dist/lenis.css';
 import '../styles/global.css';
 
 import Nav from '../components/Nav.astro';
-import { CONTENT, EMAIL, LOCALES, type Locale } from '../i18n/content';
-import { HREFLANG, localePath } from '../i18n/utils';
+import { CONTENT, EMAIL, LINKS, LOCALES, type Locale } from '../i18n/content';
+import { HREFLANG, localePath, type PageId } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
+  page?: PageId;
+  /** Titulo y descripcion propios de la pagina; por defecto, los del CV. */
+  title?: string;
+  description?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, page = 'home', title, description } = Astro.props;
 const t = CONTENT[lang];
+const pageTitle = title ?? t.meta.title;
+const pageDescription = description ?? t.meta.description;
 
-const canonical = new URL(localePath(lang), Astro.site).href;
+const canonical = new URL(localePath(lang, page), Astro.site).href;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Ruslán Domínguez Ivanova',
-  jobTitle: 'Electronic Engineering student',
+  jobTitle: 'Electronic Engineering student (M1, double degree)',
   description: t.meta.description,
   email: `mailto:${EMAIL}`,
-  url: canonical,
-  address: { '@type': 'PostalAddress', addressLocality: 'Bogotá', addressCountry: 'CO' },
-  alumniOf: [
-    { '@type': 'CollegeOrUniversity', name: 'Pontificia Universidad Javeriana' },
-    { '@type': 'CollegeOrUniversity', name: 'INP-ENSEEIHT' },
-  ],
+  url: new URL(localePath(lang), Astro.site).href,
+  sameAs: [LINKS.linkedin, LINKS.github],
+  address: { '@type': 'PostalAddress', addressLocality: 'Toulouse', addressCountry: 'FR' },
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'INP-ENSEEIHT' },
+  alumniOf: [{ '@type': 'CollegeOrUniversity', name: 'Pontificia Universidad Javeriana' }],
   knowsLanguage: [
     { '@type': 'Language', name: 'Spanish', alternateName: 'es' },
     { '@type': 'Language', name: 'English', alternateName: 'en' },
@@ -36,11 +41,11 @@ const jsonLd = {
     { '@type': 'Language', name: 'Russian', alternateName: 'ru' },
   ],
   knowsAbout: [
-    'Analog electronics',
     'Microelectronics',
-    'Telecommunications',
+    'Mixed-signal circuit design',
+    'Analog signal conditioning',
     'Embedded systems',
-    'Systems integration',
+    'FPGA',
   ],
 };
 ---
@@ -54,8 +59,8 @@ const jsonLd = {
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#ffffff" />
 
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
     <link rel="canonical" href={canonical} />
 
     {
@@ -63,16 +68,20 @@ const jsonLd = {
         <link
           rel="alternate"
           hreflang={HREFLANG[code]}
-          href={new URL(localePath(code), Astro.site).href}
+          href={new URL(localePath(code, page), Astro.site).href}
         />
       ))
     }
-    <link rel="alternate" hreflang="x-default" href={new URL(localePath('es'), Astro.site).href} />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(localePath('es', page), Astro.site).href}
+    />
 
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Ruslán Domínguez Ivanova" />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:locale" content={lang} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
@@ -95,25 +104,20 @@ const jsonLd = {
   </head>
 
   <body>
-    <a
-      href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:text-white"
-    >
-      {t.nav.skipToContent}
-    </a>
+    <a href="#main" class="skip-link">{t.nav.skipToContent}</a>
 
-    <Nav lang={lang} />
+    <Nav lang={lang} page={page} />
 
-    <main id="main">
+    <main id="main" tabindex="-1">
       <slot />
     </main>
 
     <footer class="bg-black pb-14 text-white">
       <div class="container-page">
         <div
-          class="flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-8 text-[0.8125rem] text-white/40"
+          class="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-8 text-[0.8125rem] text-white/60"
         >
-          <p>Ruslán Domínguez Ivanova, Bogotá, Colombia</p>
+          <p>Ruslán Domínguez Ivanova, {t.footer.location}</p>
           <p>{t.footer.updated}</p>
         </div>
       </div>
@@ -121,6 +125,7 @@ const jsonLd = {
 
     <script>
       import '../scripts/motion';
+      import '../scripts/ui';
     </script>
   </body>
 </html>

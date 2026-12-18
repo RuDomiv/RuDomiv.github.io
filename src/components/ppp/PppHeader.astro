@@ -1,0 +1,53 @@
+---
+import { type Locale } from '../../i18n/content';
+import { PPP_CONTENT, PPP_SECTIONS } from '../../i18n/ppp';
+import { localePath } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = PPP_CONTENT[lang];
+---
+
+<header class="pt-32 pb-16 sm:pt-40 sm:pb-20">
+  <div class="container-page">
+    <a
+      href={`${localePath(lang)}#career`}
+      class="link-accent inline-flex items-center gap-1.5 text-[0.9375rem]"
+      data-hero
+    >
+      <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M12 7H2M6 3 2 7l4 4" stroke="currentColor" stroke-width="1.5"></path>
+      </svg>
+      {t.header.back}
+    </a>
+
+    <p class="eyebrow mt-10" data-hero>{t.header.eyebrow}</p>
+    <h1 class="mt-4 max-w-4xl text-[clamp(2.5rem,7vw,5.5rem)]" data-hero>{t.header.title}</h1>
+    <p
+      class="mt-7 max-w-3xl text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.55] text-ink-2"
+      data-hero
+    >
+      {t.header.lead}
+    </p>
+
+    <nav class="mt-12" aria-label={t.header.tocLabel} data-hero>
+      <ol class="flex flex-wrap gap-2">
+        {
+          PPP_SECTIONS.map((id, i) => (
+            <li>
+              <a href={`#${id}`} class="pill">
+                <span class="tnum text-ink-2" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                {t.toc[id]}
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+  </div>
+</header>

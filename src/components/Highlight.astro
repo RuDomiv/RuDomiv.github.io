@@ -13,15 +13,16 @@ const t = CONTENT[lang].highlight;
      marca cual es la informacion mas importante sin necesidad de adornarla. -->
 <section
   id="enseeiht"
-  class="scroll-mt-24 bg-black py-28 text-white sm:py-36 lg:py-48"
+  aria-labelledby="enseeiht-title"
+  class="scroll-mt-16 bg-black py-24 text-white sm:py-32 lg:py-40"
 >
   <div class="container-page">
-    <p class="eyebrow text-white/50" data-reveal>{t.eyebrow}</p>
+    <p class="eyebrow text-white/60" data-reveal>{t.eyebrow}</p>
 
-    <h2 class="mt-4 text-[clamp(2.75rem,9vw,8rem)]" data-reveal>{t.school}</h2>
+    <h2 id="enseeiht-title" class="mt-4 text-[clamp(2.75rem,9vw,8rem)]" data-reveal>{t.school}</h2>
 
     <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3" data-reveal>
-      <p class="text-[clamp(1.125rem,2vw,1.5rem)] text-white/55">{t.city}</p>
+      <p class="text-[clamp(1.125rem,2vw,1.5rem)] text-white/70">{t.city}</p>
       <span
         class="inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-1 text-[0.8125rem] text-white/80"
       >
@@ -36,7 +37,7 @@ const t = CONTENT[lang].highlight;
       {
         t.rows.map((row) => (
           <div class="grid grid-cols-1 gap-1 border-b border-white/15 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
-            <dt class="text-[0.9375rem] text-white/40">{row.k}</dt>
+            <dt class="text-[0.9375rem] text-white/60">{row.k}</dt>
             <dd class="text-[0.9375rem] text-white sm:text-base">{row.v}</dd>
           </div>
         ))

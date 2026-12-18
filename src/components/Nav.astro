@@ -1,71 +1,154 @@
 ---
-import { CONTENT, CV_FILES, LOCALES, type Locale } from '../i18n/content';
-import { cvIsAvailable, localePath, withBase } from '../i18n/utils';
+import {
+  CHAPTERS,
+  CONTENT,
+  CV_FILES,
+  LOCALE_NAMES,
+  LOCALES,
+  NAV_CV,
+  type ChapterId,
+  type Locale,
+} from '../i18n/content';
+import { fileIsAvailable, localePath, withBase, type PageId } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
+  page: PageId;
 }
 
-const { lang } = Astro.props;
+const { lang, page } = Astro.props;
 const t = CONTENT[lang];
-const cvHref = withBase(CV_FILES[lang]);
-const hasCV = cvIsAvailable(CV_FILES[lang]);
+const cvFile = CV_FILES[NAV_CV[lang]];
+const hasCV = fileIsAvailable(cvFile);
+
+/**
+ * Las seis pestanas del ePortfolio N7. En la portada son anclas internas (las
+ * recoge el scroll suave); desde la pagina del PPP vuelven a la portada. La
+ * pestana de carrera es la propia pagina del PPP cuando se esta en ella.
+ */
+const items = CHAPTERS.map((id: ChapterId) => {
+  const current = page === 'ppp' && id === 'career';
+  const href = current
+    ? localePath(lang, 'ppp')
+    : page === 'home'
+      ? `#${id}`
+      : `${localePath(lang)}#${id}`;
+  return { id, href, label: t.nav.items[id], current };
+});
 ---
 
 <!--
   La barra pasa de 5rem a 3.25rem en cuanto la pagina deja el origen, y solo
   entonces aparece el desenfoque de fondo. Sobre el hero permanece limpia.
+  Por debajo de 1280px las seis pestanas pasan a un menu desplegable.
 -->
 <header
   id="site-nav"
   data-stuck="false"
-  class="no-print fixed inset-x-0 top-0 z-50 h-20 border-b border-transparent transition-[height,background-color,backdrop-filter,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] data-[stuck=true]:h-13 data-[stuck=true]:border-line/70 data-[stuck=true]:bg-white/72 data-[stuck=true]:backdrop-blur-2xl data-[stuck=true]:backdrop-saturate-180"
+  data-menu="closed"
+  class="no-print fixed inset-x-0 top-0 z-50 border-b border-transparent transition-[background-color,backdrop-filter,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] data-[menu=open]:border-line/70 data-[menu=open]:bg-white/95 data-[menu=open]:backdrop-blur-2xl data-[stuck=true]:border-line/70 data-[stuck=true]:bg-white/80 data-[stuck=true]:backdrop-blur-2xl data-[stuck=true]:backdrop-saturate-180"
 >
-  <nav class="container-page flex h-full items-center justify-between gap-4" aria-label={t.nav.menu}>
+  <div
+    class="nav-bar container-page flex h-20 items-center justify-between gap-4 transition-[height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
+  >
     <a
       href={localePath(lang)}
-      class="text-[0.9375rem] font-medium tracking-[-0.02em] whitespace-nowrap transition-opacity duration-300 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:opacity-60"
+      aria-label={t.nav.home}
+      class="shrink-0 text-[0.9375rem] font-medium tracking-[-0.02em] whitespace-nowrap transition-opacity duration-300 hover:opacity-60"
     >
       Ruslán Domínguez
     </a>
 
-    <div class="flex items-center gap-2.5 sm:gap-4">
-      <div
-        class="flex items-center rounded-full bg-surface p-0.5"
-        role="group"
-        aria-label={t.nav.langLabel}
-      >
+    <nav class="hidden xl:block" aria-label={t.nav.menu}>
+      <ul class="flex items-center gap-1">
         {
-          LOCALES.map((code) => (
-            <a
-              href={localePath(code)}
-              hreflang={code}
-              aria-current={code === lang ? 'true' : undefined}
-              class:list={[
-                'rounded-full px-2.5 py-1 text-xs font-medium uppercase transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-3',
-                code === lang ? 'bg-white text-ink shadow-sm' : 'text-ink-3 hover:text-ink',
-              ]}
-            >
-              {code}
-            </a>
+          items.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                data-nav-link={item.id}
+                aria-current={item.current ? 'page' : undefined}
+                class="nav-link"
+              >
+                {item.label}
+              </a>
+            </li>
           ))
         }
-      </div>
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <ul class="flex items-center rounded-full bg-surface p-0.5" aria-label={t.nav.langLabel}>
+        {
+          LOCALES.map((code) => (
+            <li>
+              <a
+                href={localePath(code, page)}
+                hreflang={code}
+                lang={code}
+                aria-label={LOCALE_NAMES[code]}
+                aria-current={code === lang ? 'page' : undefined}
+                class:list={[
+                  'block rounded-full px-2.5 py-1 text-xs font-medium uppercase transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:px-3',
+                  code === lang ? 'bg-white text-ink shadow-sm' : 'text-ink-2 hover:text-ink',
+                ]}
+              >
+                {code}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
 
       {
-        /* En pantallas estrechas el rotulo se reduce, para que la barra quepa
-           en una sola linea junto al nombre y al selector de idioma. */
         hasCV && (
           <a
-            href={cvHref}
+            href={withBase(cvFile)}
             download
-            class="btn btn-primary px-4 py-1.5 text-[0.8125rem] whitespace-nowrap sm:px-5 sm:py-2 sm:text-sm"
+            class="btn btn-primary hidden px-4 py-1.5 text-[0.8125rem] whitespace-nowrap sm:inline-flex sm:px-5 sm:py-2 sm:text-sm"
           >
-            <span class="hidden sm:inline">{t.nav.download}</span>
-            <span class="sm:hidden">CV</span>
+            {t.nav.download}
           </a>
         )
       }
+
+      <button
+        type="button"
+        class="menu-toggle xl:hidden"
+        aria-expanded="false"
+        aria-controls="nav-panel"
+        data-menu-toggle
+        data-label-open={t.nav.menuOpen}
+        data-label-close={t.nav.menuClose}
+      >
+        <span class="sr-only" data-menu-label>{t.nav.menuOpen}</span>
+        <svg class="menu-icon-open" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2 6h14M2 12h14" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+        <svg class="menu-icon-close" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M4 4l10 10M14 4 4 14" stroke="currentColor" stroke-width="1.5"></path>
+        </svg>
+      </button>
     </div>
+  </div>
+
+  <nav id="nav-panel" class="nav-panel xl:hidden" aria-label={t.nav.menu} hidden>
+    <ul class="container-page pt-2 pb-6">
+      {
+        items.map((item) => (
+          <li class="border-b border-line-soft last:border-b-0">
+            <a
+              href={item.href}
+              data-nav-link={item.id}
+              aria-current={item.current ? 'page' : undefined}
+              class="nav-panel-link"
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </nav>
 </header>

@@ -1,0 +1,79 @@
+---
+import Section from '../Section.astro';
+import StatusBadge from '../StatusBadge.astro';
+import { type Locale } from '../../i18n/content';
+import { PPP_CONTENT } from '../../i18n/ppp';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = PPP_CONTENT[lang].interviews;
+const toc = PPP_CONTENT[lang].toc;
+---
+
+<!--
+  Una tarjeta por entrevista. Mientras no se ha realizado muestra el perfil
+  buscado y las preguntas que la guiaran; al rellenar `done` en ppp.ts pasa
+  sola a mostrar nombre, fecha, aprendizajes e impacto.
+-->
+<Section id="interviews" eyebrow={`03, ${toc.interviews}`} title={t.title} lead={t.lead} class="bg-surface">
+  <ol class="grid gap-6 lg:grid-cols-3" data-stagger>
+    {
+      t.items.map((item) => (
+        <li class:list={['card', !item.done && 'card-pending']}>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <span class="plan-chip">
+              {t.planLabel} {item.plan}
+            </span>
+            <StatusBadge lang={lang} status={item.done ? 'available' : 'soon'} />
+          </div>
+
+          {item.done ? (
+            <>
+              <h3 class="mt-5 text-[1.25rem] leading-[1.25]">{item.done.name}</h3>
+              <p class="mt-1 text-[1rem] text-ink-2">
+                {item.done.role}, {item.done.company}
+              </p>
+              <dl class="plan-facts mt-5">
+                <div>
+                  <dt>{t.labels.sector}</dt>
+                  <dd>{item.sector}</dd>
+                </div>
+                <div>
+                  <dt>{t.labels.date}</dt>
+                  <dd>{item.done.date}</dd>
+                </div>
+              </dl>
+              <h4 class="mt-6 text-[0.875rem] font-medium tracking-normal text-ink-2">{t.labels.takeaways}</h4>
+              <ul class="bullet-list mt-2">
+                {item.done.takeaways.map((k) => <li>{k}</li>)}
+              </ul>
+              <h4 class="mt-6 text-[0.875rem] font-medium tracking-normal text-ink-2">{t.labels.impact}</h4>
+              <p class="mt-2 text-[1rem] leading-[1.6]">{item.done.impact}</p>
+            </>
+          ) : (
+            <>
+              <h3 class="mt-5 text-[1.25rem] leading-[1.25]">{item.profile}</h3>
+              <dl class="plan-facts mt-5">
+                <div>
+                  <dt>{t.labels.sector}</dt>
+                  <dd>{item.sector}</dd>
+                </div>
+                <div>
+                  <dt>{t.labels.channel}</dt>
+                  <dd>{item.channel}</dd>
+                </div>
+              </dl>
+              <h4 class="mt-6 text-[0.875rem] font-medium tracking-normal text-ink-2">{t.labels.questions}</h4>
+              <ul class="bullet-list mt-2">
+                {item.questions.map((q) => <li>{q}</li>)}
+              </ul>
+            </>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</Section>

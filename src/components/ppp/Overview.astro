@@ -1,0 +1,87 @@
+---
+import Section from '../Section.astro';
+import StatusBadge from '../StatusBadge.astro';
+import { type Locale } from '../../i18n/content';
+import { PITCH_VIDEO_URL, PPP_CONTENT } from '../../i18n/ppp';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = PPP_CONTENT[lang].overview;
+const toc = PPP_CONTENT[lang].toc;
+const hasVideo = Boolean(PITCH_VIDEO_URL);
+---
+
+<Section id="overview" eyebrow={`01, ${toc.overview}`} title={t.title} lead={t.lead} class="bg-surface">
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-14">
+    <!-- Video del elevator pitch, en contenedor 16:9. Sin URL, un marcador
+         sobrio en lugar de un reproductor vacio. -->
+    <figure data-reveal>
+      <div class="relative aspect-video overflow-hidden rounded-3xl bg-black">
+        {
+          hasVideo ? (
+            <iframe
+              src={PITCH_VIDEO_URL}
+              title={t.videoTitle}
+              class="absolute inset-0 h-full w-full"
+              loading="lazy"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            />
+          ) : (
+            <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 p-8 text-center text-white">
+              <span class="flex h-14 w-14 items-center justify-center rounded-full border border-white/30" aria-hidden="true">
+                <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor">
+                  <path d="M2 1.5v15L15 9z" />
+                </svg>
+              </span>
+              <StatusBadge lang={lang} status="inProgress" dark />
+              <p class="max-w-sm text-[0.9375rem] text-white/75">{t.videoPlaceholder}</p>
+            </div>
+          )
+        }
+      </div>
+      <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-[0.9375rem] text-ink-2">{t.videoTitle}</span>
+        <button
+          type="button"
+          class="link-accent text-[0.9375rem]"
+          aria-expanded="false"
+          aria-controls="pitch-transcript"
+          data-disclosure
+          data-label-show={t.transcriptShow}
+          data-label-hide={t.transcriptHide}
+        >
+          {t.transcriptShow}
+        </button>
+      </figcaption>
+      <div id="pitch-transcript" class="mt-4 rounded-2xl bg-white p-6 text-[1rem] leading-[1.65] text-ink-2" hidden>
+        {t.transcript}
+      </div>
+    </figure>
+
+    <div data-reveal>
+      <h3 class="text-[1.25rem] font-semibold tracking-[-0.02em]">{t.narrativeTitle}</h3>
+      <ol class="mt-6 border-t border-line">
+        {
+          t.narrative.map((step) => (
+            <li class="border-b border-line py-5">
+              <p class="text-[0.875rem] font-medium text-ink-2">{step.label}</p>
+              <p class="mt-1.5 text-[1.0625rem] leading-[1.6]">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <!-- La frase de Design Thinking pedida por el modulo: guia las entrevistas. -->
+  <figure class="mt-14 rounded-3xl bg-white p-8 sm:p-10" data-reveal>
+    <figcaption class="text-[0.875rem] font-medium text-ink-2">{t.statementLabel}</figcaption>
+    <blockquote class="mt-4 text-[clamp(1.1875rem,2.2vw,1.625rem)] leading-[1.45] tracking-[-0.02em]">
+      <p>{t.statement}</p>
+    </blockquote>
+  </figure>
+</Section>

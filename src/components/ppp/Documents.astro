@@ -1,0 +1,55 @@
+---
+import Section from '../Section.astro';
+import StatusBadge from '../StatusBadge.astro';
+import { type Locale } from '../../i18n/content';
+import { DOCUMENT_FILES, PPP_CONTENT, type DocumentKey } from '../../i18n/ppp';
+import { fileIsAvailable, withBase } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = PPP_CONTENT[lang].documents;
+const toc = PPP_CONTENT[lang].toc;
+
+const ORDER: DocumentKey[] = ['cvEn', 'cvFr', 'letterFr', 'letterEn', 'slides', 'reports'];
+
+// Una tarjeta solo enlaza si su archivo existe; si no, queda como pendiente.
+const docs = ORDER.map((key) => {
+  const file = DOCUMENT_FILES[key];
+  const available = fileIsAvailable(file);
+  return { key, ...t.items[key], href: available ? withBase(file) : null };
+});
+---
+
+<Section id="documents" eyebrow={`05, ${toc.documents}`} title={t.title} lead={t.lead} class="bg-surface">
+  <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+    {
+      docs.map((doc) => (
+        <li class:list={['card doc-card', !doc.href && 'card-pending', doc.href && 'group relative']}>
+          <div class="flex items-start justify-between gap-3">
+            <span class="doc-icon" aria-hidden="true">
+              <svg width="18" height="22" viewBox="0 0 18 22" fill="none">
+                <path d="M2 1h9l5 5v15H2z" stroke="currentColor" stroke-width="1.3" />
+                <path d="M11 1v5h5" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </span>
+            <StatusBadge lang={lang} status={doc.href ? 'available' : 'soon'} />
+          </div>
+          <h3 class="mt-5 text-[1.1875rem] leading-[1.3]">{doc.title}</h3>
+          <p class="mt-2 text-[0.9375rem] leading-[1.55] text-ink-2">{doc.text}</p>
+          {doc.href && (
+            <a href={doc.href} class="link-accent stretched-link mt-5 inline-flex items-center gap-1.5 text-[0.9375rem]">
+              {t.open}
+              <span class="sr-only">: {doc.title} (PDF)</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 9 9 3M4.2 3H9v4.8" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Section>

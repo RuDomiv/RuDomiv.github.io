@@ -1,27 +1,46 @@
 ---
+/**
+ * Bloque de contenido. Con `level={2}` es un capitulo de primer nivel; con
+ * `level={3}` es un apartado dentro de una pestana (Chapter), y su titulo se
+ * reduce un punto para respetar la jerarquia visual y la de encabezados.
+ */
 interface Props {
   id: string;
   eyebrow: string;
   title: string;
   lead?: string;
+  level?: 2 | 3;
   class?: string;
 }
 
-const { id, eyebrow, title, lead, class: cls = '' } = Astro.props;
+const { id, eyebrow, title, lead, level = 2, class: cls = '' } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const headingId = `${id}-title`;
 ---
 
-<!-- Capitulo. El aire vertical es el que separa las secciones; no hacen falta
-     bordes ni cajas. -->
-<section id={id} class:list={['scroll-mt-24 py-28 sm:py-36 lg:py-48', cls]}>
+<section
+  id={id}
+  aria-labelledby={headingId}
+  class:list={['scroll-mt-24 py-24 sm:py-28 lg:py-32', cls]}
+>
   <div class="container-page">
     <p class="eyebrow" data-reveal>{eyebrow}</p>
 
-    <h2 class="mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)]" data-reveal>{title}</h2>
+    <Heading
+      id={headingId}
+      class:list={[
+        'mt-4',
+        level === 2 ? 'text-[clamp(2.25rem,5.5vw,4.25rem)]' : 'text-[clamp(1.875rem,4.2vw,3.25rem)]',
+      ]}
+      data-reveal
+    >
+      {title}
+    </Heading>
 
     {
       lead && (
         <p
-          class="mt-7 max-w-3xl text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.5] text-ink-2"
+          class="mt-6 max-w-3xl text-[clamp(1.0625rem,1.8vw,1.375rem)] leading-[1.5] text-ink-2"
           data-reveal
         >
           {lead}
@@ -29,7 +48,7 @@ const { id, eyebrow, title, lead, class: cls = '' } = Astro.props;
       )
     }
 
-    <div class="mt-16 sm:mt-20">
+    <div class="mt-14 sm:mt-16">
       <slot />
     </div>
   </div>

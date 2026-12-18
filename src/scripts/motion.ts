@@ -45,15 +45,21 @@ if (nav) {
     end: 'max',
     onUpdate: (self) => syncNav(self.scroll()),
     // Tambien al recalcular. Un refresh a mitad de pagina, como el que provoca
-    // desplegar la lista de proyectos, reevalua el disparador y sin esto la
+    // filtrar los proyectos, reevalua el disparador y sin esto la
     // barra se quedaria transparente con el contenido pasando por debajo.
     onRefresh: (self) => syncNav(self.scroll()),
   });
 }
 
-// Referencia compartida: el desplegado de proyectos la usa para devolver el
-// scroll al plegar, y solo existe cuando el movimiento no esta reducido.
+// Referencia compartida: los dialogos la pausan mientras estan abiertos, y
+// solo existe cuando el movimiento no esta reducido.
 let lenis: Lenis | null = null;
+
+/** Lleva el foco a un destino de ancla sin volver a desplazar la pagina. */
+function moveFocus(target: HTMLElement) {
+  if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+}
 
 if (!prefersReducedMotion) {
   // -------------------------------------------------------------------------
@@ -86,7 +92,14 @@ if (!prefersReducedMotion) {
       if (!target) return;
 
       event.preventDefault();
-      smooth.scrollTo(target as HTMLElement, { offset: -72, duration: 1.3 });
+      smooth.scrollTo(target as HTMLElement, {
+        offset: -72,
+        duration: 1.3,
+        // El salto debe llevar tambien el foco, como un ancla nativa: es lo que
+        // hace util el enlace "Ir al contenido" para quien navega con teclado.
+        onComplete: () => moveFocus(target as HTMLElement),
+      });
+      history.replaceState(null, '', href);
     });
   });
 
@@ -191,73 +204,18 @@ if (!prefersReducedMotion) {
 }
 
 // -----------------------------------------------------------------------------
-// Lista de proyectos plegable
+// Coordinacion con ui.ts
 //
-// Fuera de la condicion de movimiento reducido: poder desplegar la lista no es
-// un adorno, es la unica via de acceso al resto de proyectos. Con movimiento
-// reducido el contenido aparece sin transicion, pero aparece.
+// Las interacciones (filtros, desplegables, dialogos) viven en ui.ts y avisan
+// por eventos. Asi este modulo sigue siendo el unico que conoce Lenis y GSAP.
 // -----------------------------------------------------------------------------
-const projects = document.querySelector<HTMLElement>('[data-projects]');
-const toggle = projects?.querySelector<HTMLButtonElement>('[data-projects-toggle]');
-const list = projects?.querySelector<HTMLElement>('[data-projects-list]');
-const toggleLabel = projects?.querySelector<HTMLElement>('[data-projects-label]');
 
-if (projects && toggle && list && toggleLabel) {
-  const labelMore = toggle.dataset.labelMore ?? '';
-  const labelLess = toggle.dataset.labelLess ?? '';
-  const hiddenItems = Array.from(
-    projects.querySelectorAll<HTMLElement>('[data-project-hidden]')
-  );
+// La altura del documento cambio: los disparadores que quedan por debajo
+// apuntarian a posiciones equivocadas si no se recalculan.
+window.addEventListener('layout:change', () => ScrollTrigger.refresh());
 
-  toggle.addEventListener('click', () => {
-    const wasExpanded = projects.dataset.expanded === 'true';
-
-    // Se mide antes y despues de cambiar el estado, porque los elementos
-    // ocultos estan en display:none y su altura no es conocida de antemano.
-    const startHeight = list.offsetHeight;
-    projects.dataset.expanded = wasExpanded ? 'false' : 'true';
-    const endHeight = list.offsetHeight;
-
-    toggle.setAttribute('aria-expanded', String(!wasExpanded));
-    toggleLabel.textContent = wasExpanded ? labelMore : labelLess;
-
-    if (prefersReducedMotion) {
-      ScrollTrigger.refresh();
-      return;
-    }
-
-    gsap.killTweensOf(list);
-    list.style.overflow = 'hidden';
-
-    gsap.fromTo(
-      list,
-      { height: startHeight },
-      {
-        height: endHeight,
-        duration: 0.85,
-        ease: EASE,
-        onComplete: () => {
-          list.style.height = '';
-          list.style.overflow = '';
-          // La altura del documento cambio: los disparadores que quedan por
-          // debajo apuntarian a posiciones equivocadas si no se recalculan.
-          ScrollTrigger.refresh();
-        },
-      }
-    );
-
-    if (wasExpanded) {
-      // Al plegar, el usuario se quedaria flotando en mitad de la nada.
-      const section = projects.closest('section');
-      if (section) lenis?.scrollTo(section, { offset: -72, duration: 0.9 });
-    } else {
-      gsap.fromTo(
-        hiddenItems,
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.85, ease: EASE, stagger: 0.05, delay: 0.08 }
-      );
-    }
-  });
-}
+// Con un dialogo modal abierto, la rueda no debe desplazar la pagina de fondo.
+window.addEventListener('scroll:lock', () => lenis?.stop());
+window.addEventListener('scroll:unlock', () => lenis?.start());
 
 export {};

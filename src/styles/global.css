@@ -13,10 +13,11 @@
   --color-black: #000000;
   --color-near-black: #0a0a0a;
 
-  /* Tinta */
+  /* Tinta. Los dos grises cumplen WCAG AA (4.5:1) sobre blanco y sobre la
+     superficie gris: ink-2 6.4:1 y 5.9:1, ink-3 5.1:1 y 4.7:1. */
   --color-ink: #1d1d1f;
-  --color-ink-2: #6e6e73;
-  --color-ink-3: #86868b;
+  --color-ink-2: #5e5e63;
+  --color-ink-3: #6e6e73;
 
   /* Unico acento. Cumple contraste AA sobre blanco (5.5:1). */
   --color-accent: #0066cc;
@@ -65,6 +66,16 @@
     text-wrap: balance;
   }
 
+  /* Encabezados de tarjeta y de apartado interior: mismo peso, interlineado
+     algo mas abierto porque suelen ocupar dos lineas a tamano de lectura. */
+  h4,
+  h5 {
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
   p {
     text-wrap: pretty;
   }
@@ -83,6 +94,22 @@
     outline: 2px solid var(--color-accent);
     outline-offset: 4px;
     border-radius: 6px;
+  }
+
+  /* Sobre los capitulos negros el azul se queda en 3.8:1; el contorno pasa a
+     blanco para que el foco se vea igual de bien. */
+  .bg-black :focus-visible {
+    outline-color: var(--color-white);
+  }
+
+  /* Destinos de ancla y <main>: reciben el foco por programa, no por teclado,
+     y no necesitan contorno. */
+  [tabindex='-1']:focus {
+    outline: none;
+  }
+
+  [hidden] {
+    display: none !important;
   }
 
   ::selection {
@@ -183,7 +210,653 @@
   .link-accent:hover {
     opacity: 0.75;
   }
+
+  .btn-outline-dark {
+    border: 1px solid rgb(255 255 255 / 0.4);
+    color: var(--color-white);
+  }
+
+  .btn-outline-dark:hover {
+    border-color: var(--color-white);
+  }
+
+  /* --- Enlace de salto ------------------------------------------------------ */
+  .skip-link {
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 100;
+    border-radius: 980px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    /* Sin transicion: debe estar visible en el instante en que recibe el foco. */
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: translateY(0);
+  }
+
+  /* Toda la tarjeta clicable a traves de su unico enlace, sin anidar enlaces. */
+  .stretched-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  /* --- Barra de navegacion ---------------------------------------------- */
+  #site-nav[data-stuck='true'] .nav-bar {
+    height: 3.25rem;
+  }
+
+  .nav-link {
+    display: block;
+    border-radius: 980px;
+    padding: 0.375rem 0.75rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-2);
+    white-space: nowrap;
+    transition:
+      color 300ms var(--ease-power2),
+      background-color 300ms var(--ease-power2);
+  }
+
+  .nav-link:hover {
+    color: var(--color-ink);
+  }
+
+  .nav-link[aria-current] {
+    color: var(--color-ink);
+    background: rgb(0 0 0 / 0.05);
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    height: 2.25rem;
+    width: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 980px;
+    color: var(--color-ink);
+    transition: background-color 300ms var(--ease-power2);
+  }
+
+  .menu-toggle:hover {
+    background: rgb(0 0 0 / 0.05);
+  }
+
+  @media (min-width: 1280px) {
+    .menu-toggle {
+      display: none;
+    }
+  }
+
+  .menu-toggle[aria-expanded='true'] .menu-icon-open,
+  .menu-toggle[aria-expanded='false'] .menu-icon-close {
+    display: none;
+  }
+
+  .nav-panel-link {
+    display: block;
+    padding: 0.9rem 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+
+  .nav-panel-link[aria-current] {
+    color: var(--color-accent);
+  }
+
+  /* --- Pastillas (filtros, indice del PPP) ------------------------------- */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 980px;
+    border: 1px solid var(--color-line);
+    background: var(--color-white);
+    padding: 0.5rem 1rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    transition:
+      background-color 300ms var(--ease-power2),
+      border-color 300ms var(--ease-power2),
+      color 300ms var(--ease-power2);
+  }
+
+  .pill:hover {
+    border-color: var(--color-ink-3);
+  }
+
+  .pill[aria-pressed='true'] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-white);
+  }
+
+  .pill-count {
+    color: var(--color-ink-2);
+  }
+
+  .pill[aria-pressed='true'] .pill-count {
+    color: rgb(255 255 255 / 0.75);
+  }
+
+  .view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 980px;
+    padding: 0.375rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--color-ink-2);
+    transition:
+      background-color 300ms var(--ease-power2),
+      color 300ms var(--ease-power2);
+  }
+
+  .view-btn[aria-pressed='true'] {
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  /* --- Tarjetas ----------------------------------------------------------- */
+  .card {
+    position: relative;
+    border-radius: 1.5rem;
+    background: var(--color-white);
+    padding: 1.75rem;
+    box-shadow: inset 0 0 0 1px var(--color-line-soft);
+  }
+
+  @media (min-width: 640px) {
+    .card {
+      padding: 2rem;
+    }
+  }
+
+  .bg-white .card,
+  section:not([class*='bg-']) .card {
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  /* Pendiente de publicar: borde discontinuo, sin restar legibilidad. */
+  .card-pending {
+    background: transparent;
+    box-shadow: none;
+    outline: 1px dashed var(--color-ink-3);
+    outline-offset: -1px;
+  }
+
+  .doc-card.group:hover {
+    box-shadow: inset 0 0 0 1px var(--color-ink-3);
+  }
+
+  .doc-icon {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.875rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 980px;
+    border: 1px solid var(--color-line);
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink-2);
+    white-space: nowrap;
+  }
+
+  .status-dot {
+    height: 0.375rem;
+    width: 0.375rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+  }
+
+  .status-available {
+    color: var(--color-ink);
+  }
+
+  .status-available .status-dot {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+
+  .status-dark {
+    border-color: rgb(255 255 255 / 0.3);
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  /* --- Planes del PPP ----------------------------------------------------- */
+  .plan-card {
+    border-radius: 1.75rem;
+    background: var(--color-white);
+    padding: 2rem;
+    box-shadow: inset 0 0 0 1px var(--color-line);
+  }
+
+  .plan-card-primary {
+    background: var(--color-surface);
+    box-shadow: none;
+  }
+
+  .plan-key {
+    display: inline-flex;
+    height: 2.75rem;
+    width: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .plan-chip {
+    display: inline-flex;
+    border-radius: 980px;
+    background: var(--color-ink);
+    color: var(--color-white);
+    padding: 0.2rem 0.75rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .plan-facts > div {
+    border-top: 1px solid var(--color-line-soft);
+    padding: 0.625rem 0;
+  }
+
+  .plan-facts dt {
+    font-size: 0.8125rem;
+    color: var(--color-ink-2);
+  }
+
+  .plan-facts dd {
+    margin-top: 0.125rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .milestones {
+    border-left: 1px solid var(--color-line);
+    padding-left: 1rem;
+  }
+
+  .milestones li + li {
+    margin-top: 0.875rem;
+  }
+
+  .milestones span {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .milestones p {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  .bullet-list li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--color-ink-2);
+  }
+
+  .bullet-list li + li {
+    margin-top: 0.5rem;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    height: 0.3rem;
+    width: 0.3rem;
+    border-radius: 999px;
+    background: var(--color-ink-3);
+  }
+
+  /* --- Referencias IEEE --------------------------------------------------- */
+  .refs > summary {
+    display: inline-flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.6rem;
+    border-radius: 980px;
+    border: 1px solid var(--color-line);
+    padding: 0.7rem 1.25rem;
+    font-size: 0.9375rem;
+    list-style: none;
+  }
+
+  .refs > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .refs > summary::after {
+    content: '';
+    height: 0.45rem;
+    width: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 400ms var(--ease-expo);
+  }
+
+  .refs[open] > summary::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  .ieee-list li {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .ieee-list li + li {
+    margin-top: 0.875rem;
+  }
+
+  .ieee-list span {
+    color: var(--color-ink-2);
+  }
 }
+
+/* ===========================================================================
+   PROYECTOS
+   Cuadricula de tarjetas (1, 2 o 3 columnas) o lista compacta. La vista y el
+   filtro viven en atributos del contenedor, de modo que el cambio es solo CSS.
+   =========================================================================== */
+
+/* Sin JS no hay filtros ni vistas que cambiar: la lista se muestra entera. */
+html:not(.js) .projects-toolbar {
+  display: none;
+}
+
+.projects-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  [data-view='grid'] .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  [data-view='grid'] .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.project-card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  border-radius: 1.5rem;
+  background: var(--color-white);
+  padding: 1.75rem;
+  transition: box-shadow 400ms var(--ease-expo);
+}
+
+.project-card:hover {
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.15);
+}
+
+.project-num {
+  display: inline-flex;
+  height: 2.25rem;
+  min-width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 0 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.project-cat {
+  font-size: 0.8125rem;
+  color: var(--color-ink-2);
+  text-align: right;
+}
+
+.project-title {
+  margin-top: 1.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.project-summary {
+  margin-top: 0.75rem;
+  font-size: 0.9875rem;
+  line-height: 1.6;
+  color: var(--color-ink-2);
+}
+
+.project-tags {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.project-tags li {
+  border-radius: 980px;
+  background: var(--color-surface);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink);
+}
+
+.project-open {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9375rem;
+  color: var(--color-accent);
+  transition: opacity 300ms var(--ease-power2);
+}
+
+.project-open:hover {
+  opacity: 0.75;
+}
+
+/* Vista de lista: una fila por proyecto, sin resumen. Pensada para recorrer los
+   nueve de un vistazo con teclado o lector de pantalla. */
+[data-view='list'] .projects-grid {
+  gap: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+[data-view='list'] .project-card {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem 1rem;
+  border-radius: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  padding: 1rem 0;
+}
+
+[data-view='list'] .project-card:hover {
+  box-shadow: none;
+}
+
+[data-view='list'] .project-card > div:first-child {
+  display: contents;
+}
+
+[data-view='list'] .project-num {
+  grid-row: span 2;
+  background: var(--color-white);
+}
+
+[data-view='list'] .project-cat {
+  display: none;
+}
+
+[data-view='list'] .project-title {
+  margin-top: 0;
+  font-size: 1.0625rem;
+}
+
+[data-view='list'] .project-summary {
+  display: none;
+}
+
+[data-view='list'] .project-tags {
+  grid-column: 2;
+  margin-top: 0;
+}
+
+[data-view='list'] .project-tags li {
+  background: var(--color-white);
+}
+
+[data-view='list'] .project-open {
+  grid-column: 2;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+@media (min-width: 900px) {
+  [data-view='list'] .project-card {
+    grid-template-columns: 2.75rem minmax(0, 1.6fr) minmax(0, 1fr) auto;
+  }
+
+  [data-view='list'] .project-num {
+    grid-row: auto;
+  }
+
+  [data-view='list'] .project-tags,
+  [data-view='list'] .project-open {
+    grid-column: auto;
+  }
+}
+
+/* --- Dialogo de detalle --------------------------------------------------- */
+.project-dialog {
+  margin: auto;
+  width: min(44rem, calc(100vw - 2rem));
+  max-height: min(88vh, 56rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 1.75rem;
+  background: var(--color-white);
+  padding: 2rem;
+  color: var(--color-ink);
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.35);
+}
+
+@media (min-width: 640px) {
+  .project-dialog {
+    padding: 2.75rem;
+  }
+}
+
+.project-dialog[open] {
+  animation: dialog-in 500ms var(--ease-expo);
+}
+
+.project-dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.project-dialog[open]::backdrop {
+  animation: backdrop-in 400ms var(--ease-power2);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.dialog-close {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--color-surface);
+  transition: background-color 300ms var(--ease-power2);
+}
+
+.dialog-close:hover {
+  background: var(--color-line-soft);
+}
+
+.star-list > div {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  border-top: 1px solid var(--color-line-soft);
+  padding: 1rem 0;
+}
+
+@media (min-width: 640px) {
+  .star-list > div {
+    grid-template-columns: 9rem minmax(0, 1fr);
+  }
+}
+
+.star-list dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.star-list dd {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--color-ink-2);
+}
+
+/* Con un dialogo abierto, la pagina de fondo no se desplaza. */
+.dialog-open {
+  overflow: hidden;
+}
+
 
 /* ===========================================================================
    ESTADOS INICIALES DE LAS ANIMACIONES
@@ -210,32 +883,6 @@
   opacity: 1 !important;
   transform: none !important;
   will-change: auto;
-}
-
-/* --- Lista de proyectos plegable ----------------------------------------
-   Los proyectos por encima del limite se ocultan desde el primer pintado, para
-   que no haya salto visible. Si el modulo de movimiento no llega a arrancar, el
-   temporizador del <head> los muestra todos: nunca queda contenido inaccesible
-   detras de un boton que no responde. */
-.js [data-projects][data-expanded='false'] [data-project-hidden] {
-  display: none;
-}
-
-.motion-failed [data-project-hidden] {
-  display: revert !important;
-}
-
-/* Sin modulo de movimiento no hay nada que plegar, asi que el boton sobra. */
-.motion-failed [data-projects-toggle] {
-  display: none;
-}
-
-[data-projects-chevron] {
-  transition: transform 500ms var(--ease-expo);
-}
-
-[data-projects][data-expanded='true'] [data-projects-chevron] {
-  transform: rotate(180deg);
 }
 
 /* --- Linea de la trayectoria laboral ------------------------------------- */
@@ -300,8 +947,9 @@
     animation: none;
   }
 
-  [data-projects-chevron] {
-    transition: none;
+  .project-dialog,
+  .project-dialog::backdrop {
+    animation: none !important;
   }
 
   .btn:hover,

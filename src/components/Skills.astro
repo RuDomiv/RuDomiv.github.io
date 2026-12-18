@@ -4,22 +4,27 @@ import { CONTENT, type Locale } from '../i18n/content';
 
 interface Props {
   lang: Locale;
+  level?: 2 | 3;
+  class?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, level = 2, class: cls } = Astro.props;
 const t = CONTENT[lang].skills;
+const GroupHeading = level === 2 ? 'h3' : 'h4';
 ---
 
-<Section id="habilidades" eyebrow={t.eyebrow} title={t.title}>
-  <div class="grid gap-14 md:grid-cols-3 md:gap-10 lg:gap-16" data-stagger>
+<Section id="habilidades" eyebrow={t.eyebrow} title={t.title} level={level} class={cls}>
+  <div class="grid gap-12 sm:grid-cols-2 md:gap-10 lg:grid-cols-3 lg:gap-x-16 lg:gap-y-14" data-stagger>
     {
       t.groups.map((group) => (
-        <div>
-          <h3 class="text-[0.9375rem] text-ink-3">{group.label}</h3>
+        <div class="border-t border-line pt-5">
+          <GroupHeading class="text-[0.9375rem] font-medium tracking-normal text-ink-2">
+            {group.label}
+          </GroupHeading>
 
-          <ul class="mt-6 space-y-3.5">
+          <ul class="mt-4 space-y-2.5">
             {group.items.map((item) => (
-              <li class="text-[1.1875rem] tracking-[-0.02em] sm:text-[1.3125rem]">{item}</li>
+              <li class="text-[1.125rem] tracking-[-0.02em] sm:text-[1.25rem]">{item}</li>
             ))}
           </ul>
         </div>

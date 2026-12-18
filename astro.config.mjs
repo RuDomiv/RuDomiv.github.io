@@ -11,7 +11,7 @@ import tailwindcss from '@tailwindcss/vite';
 //   Repo "usuario.github.io"  ->  SITE = 'https://usuario.github.io', BASE = '/'
 //   Repo "cv"                 ->  SITE = 'https://usuario.github.io', BASE = '/cv'
 // ---------------------------------------------------------------------------
-const SITE = process.env.SITE_URL ?? 'https://ruslan-dominguez.github.io';
+const SITE = process.env.SITE_URL ?? 'https://rudomiv.github.io';
 const BASE = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({

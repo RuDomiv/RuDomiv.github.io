@@ -1,33 +1,71 @@
 ---
+/**
+ * Portada del ePortfolio, organizada en las seis pestanas minimas del marco
+ * N7 2026 a 2027. Cada pestana es un <Chapter> con su ancla (#engineering,
+ * #career...) y agrupa los apartados anteriores, que conservan sus anclas
+ * historicas (#proyectos, #experiencia...) para no romper enlaces existentes.
+ */
 import Base from '../../layouts/Base.astro';
+import Chapter from '../../components/Chapter.astro';
 import Hero from '../../components/Hero.astro';
 import Highlight from '../../components/Highlight.astro';
 import About from '../../components/About.astro';
-import Experience from '../../components/Experience.astro';
 import Projects from '../../components/Projects.astro';
 import Education from '../../components/Education.astro';
 import Skills from '../../components/Skills.astro';
+import PppTeaser from '../../components/PppTeaser.astro';
+import Experience from '../../components/Experience.astro';
 import SoftSkills from '../../components/SoftSkills.astro';
+import Mobility from '../../components/Mobility.astro';
 import Languages from '../../components/Languages.astro';
+import Engagement from '../../components/Engagement.astro';
+import Activities from '../../components/Activities.astro';
 import Contact from '../../components/Contact.astro';
-import { LOCALES, type Locale } from '../../i18n/content';
+import { CONTENT, LOCALES, type Locale } from '../../i18n/content';
 
 export function getStaticPaths() {
   return LOCALES.map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang as Locale;
+const c = CONTENT[lang].chapters;
 ---
 
 <Base lang={lang}>
+  <!-- 1. Bienvenida -->
   <Hero lang={lang} />
   <Highlight lang={lang} />
   <About lang={lang} />
-  <Experience lang={lang} />
-  <Projects lang={lang} />
-  <Education lang={lang} />
-  <Skills lang={lang} />
-  <SoftSkills lang={lang} />
-  <Languages lang={lang} />
+
+  <!-- 2. Formacion de ingeniero -->
+  <Chapter id="engineering" number={2} title={c.engineering.title} lead={c.engineering.lead} class="bg-surface">
+    <Projects lang={lang} level={3} class="bg-surface" />
+    <Education lang={lang} level={3} />
+    <Skills lang={lang} level={3} class="bg-surface" />
+  </Chapter>
+
+  <!-- 3. Desarrollo profesional y PPP -->
+  <Chapter id="career" number={3} title={c.career.title} lead={c.career.lead}>
+    <PppTeaser lang={lang} />
+    <Experience lang={lang} level={3} />
+    <SoftSkills lang={lang} level={3} class="bg-surface" />
+  </Chapter>
+
+  <!-- 4. Movilidad internacional -->
+  <Chapter id="mobility" number={4} title={c.mobility.title} lead={c.mobility.lead}>
+    <Mobility lang={lang} />
+    <Languages lang={lang} level={3} />
+  </Chapter>
+
+  <!-- 5. Sostenibilidad y compromiso civico -->
+  <Chapter id="engagement" number={5} title={c.engagement.title} lead={c.engagement.lead} class="bg-surface">
+    <Engagement lang={lang} class="bg-surface" />
+  </Chapter>
+
+  <!-- 6. Deporte y actividades -->
+  <Chapter id="activities" number={6} title={c.activities.title} lead={c.activities.lead}>
+    <Activities lang={lang} />
+  </Chapter>
+
   <Contact lang={lang} />
 </Base>

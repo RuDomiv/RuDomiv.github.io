@@ -1,34 +1,59 @@
 ---
-import { CONTENT, CV_FILES, EMAIL, type Locale } from '../i18n/content';
-import { cvIsAvailable, withBase } from '../i18n/utils';
+import {
+  CONTENT,
+  CV_FILES,
+  EMAIL,
+  EMAIL_SECONDARY,
+  LINKS,
+  type Locale,
+} from '../i18n/content';
+import { fileIsAvailable, withBase } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
-const t = CONTENT[lang].contact;
-const cvHref = withBase(CV_FILES[lang]);
-const hasCV = cvIsAvailable(CV_FILES[lang]);
+const all = CONTENT[lang];
+const t = all.contact;
+
+const cvs = (['en', 'fr'] as const)
+  .filter((code) => fileIsAvailable(CV_FILES[code]))
+  .map((code) => ({
+    href: withBase(CV_FILES[code]),
+    label: code === 'en' ? all.hero.actions.cvEn : all.hero.actions.cvFr,
+  }));
+
+const profiles = [
+  { label: 'LinkedIn', url: LINKS.linkedin },
+  { label: 'GitHub', url: LINKS.github },
+];
 ---
 
-<!-- Cierre en negro, en simetria con el capitulo de la admision. -->
-<section id="contacto" class="scroll-mt-24 bg-black py-28 text-white sm:py-36 lg:py-44">
+<!-- Cierre en negro, en simetria con el capitulo de los estudios actuales. -->
+<section
+  id="contacto"
+  aria-labelledby="contacto-title"
+  class="scroll-mt-16 bg-black py-24 text-white sm:py-32 lg:py-40"
+>
   <div class="container-page">
-    <p class="eyebrow text-white/50" data-reveal>{t.eyebrow}</p>
+    <p class="eyebrow text-white/60" data-reveal>{t.eyebrow}</p>
 
-    <h2 class="mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)]" data-reveal>{t.title}</h2>
+    <h2 id="contacto-title" class="mt-4 text-[clamp(2.25rem,5.5vw,4.25rem)]" data-reveal>
+      {t.title}
+    </h2>
 
     <p
-      class="mt-7 max-w-2xl text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.5] text-white/60"
+      class="mt-7 max-w-2xl text-[clamp(1.125rem,2vw,1.5rem)] leading-[1.5] text-white/70"
       data-reveal
     >
       {t.lead}
     </p>
 
-    <a href={`mailto:${EMAIL}`} class="group mt-14 block w-fit max-w-full" data-reveal>
+    <p class="mt-14 text-[0.8125rem] text-white/60" data-reveal>{t.emailLabel}</p>
+    <a href={`mailto:${EMAIL}`} class="group mt-2 block w-fit max-w-full" data-reveal>
       <span
-        class="block text-[clamp(1.25rem,4vw,2.75rem)] font-semibold tracking-[-0.03em] break-words transition-opacity duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-60"
+        class="block text-[clamp(1.125rem,3.4vw,2.5rem)] font-semibold tracking-[-0.03em] break-words transition-opacity duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:opacity-70"
       >
         {EMAIL}
       </span>
@@ -37,22 +62,65 @@ const hasCV = cvIsAvailable(CV_FILES[lang]);
         aria-hidden="true"></span>
     </a>
 
-    <div class="mt-16 flex flex-wrap items-start gap-x-12 gap-y-8" data-reveal>
+    <dl class="mt-16 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      <div>
+        <dt class="text-[0.8125rem] text-white/60">{t.secondaryEmailLabel}</dt>
+        <dd class="mt-1.5 text-[1rem] break-words">
+          <a href={`mailto:${EMAIL_SECONDARY}`} class="underline-offset-4 hover:underline">
+            {EMAIL_SECONDARY}
+          </a>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-[0.8125rem] text-white/60">{t.profilesLabel}</dt>
+        <dd class="mt-1.5">
+          <ul class="space-y-1">
+            {
+              profiles.map((profile) => (
+                <li>
+                  <a
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 text-[1rem] underline-offset-4 hover:underline"
+                  >
+                    {profile.label}
+                    <span class="sr-only">({t.newTab})</span>
+                    <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                      <path d="M3 9 9 3M4.2 3H9v4.8" stroke="currentColor" stroke-width="1.5" />
+                    </svg>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </dd>
+      </div>
+
+      <div>
+        <dt class="text-[0.8125rem] text-white/60">{t.locationLabel}</dt>
+        <dd class="mt-1.5 text-[1rem]">{t.location}</dd>
+      </div>
+
       {
-        hasCV && (
+        cvs.length > 0 && (
           <div class="no-print">
-            <a href={cvHref} download class="btn btn-on-dark">
-              {t.cta}
-            </a>
-            <p class="mt-3 text-[0.8125rem] text-white/40">{t.ctaNote}</p>
+            <dt class="text-[0.8125rem] text-white/60">{t.cvLabel}</dt>
+            <dd class="mt-3 flex flex-wrap gap-2.5">
+              {cvs.map((cv, i) => (
+                <a
+                  href={cv.href}
+                  download
+                  class:list={['btn px-4 py-2 text-sm', i === 0 ? 'btn-on-dark' : 'btn-outline-dark']}
+                >
+                  {cv.label}
+                </a>
+              ))}
+            </dd>
           </div>
         )
       }
-
-      <div>
-        <p class="text-[0.8125rem] text-white/40">{t.locationLabel}</p>
-        <p class="mt-1.5 text-[1.0625rem]">{t.location}</p>
-      </div>
-    </div>
+    </dl>
   </div>
 </section>

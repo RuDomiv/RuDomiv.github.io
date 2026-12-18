@@ -1,25 +1,41 @@
 ---
-import { CONTENT, PHOTO, PHOTO_FALLBACK, type Locale } from '../i18n/content';
-import { withBase } from '../i18n/utils';
+import { CONTENT, CV_FILES, LINKS, PHOTO, PHOTO_FALLBACK, type Locale } from '../i18n/content';
+import { fileIsAvailable, localePath, withBase } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
 }
 
 const { lang } = Astro.props;
-const t = CONTENT[lang].hero;
+const all = CONTENT[lang];
+const t = all.hero;
+
+// Los CV solo se ofrecen si su archivo existe en /public: nunca un enlace roto.
+const cvs = (['en', 'fr'] as const)
+  .filter((code) => fileIsAvailable(CV_FILES[code]))
+  .map((code) => ({
+    href: withBase(CV_FILES[code]),
+    label: code === 'en' ? t.actions.cvEn : t.actions.cvFr,
+    hreflang: code,
+  }));
 ---
 
-<section class="relative flex min-h-[100svh] flex-col justify-center pt-32 pb-24 sm:pt-36">
+<!-- Pestana 1 del ePortfolio: bienvenida. El hero hace de cabecera. -->
+<section
+  id="welcome"
+  aria-labelledby="welcome-title"
+  class="relative flex min-h-[100svh] flex-col justify-center pt-32 pb-28 sm:pt-36"
+  data-chapter
+>
   <div class="container-page">
     <p class="eyebrow" data-hero>{t.eyebrow}</p>
 
-    <h1 class="mt-5 text-[clamp(2.75rem,8vw,7rem)]" data-hero>
+    <h1 id="welcome-title" class="mt-5 text-[clamp(2.75rem,8vw,7rem)]" data-hero>
       {t.name}
     </h1>
 
     <div
-      class="mt-14 grid gap-14 lg:mt-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20"
+      class="mt-12 grid gap-12 lg:mt-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-20"
     >
       <div>
         <p
@@ -29,11 +45,53 @@ const t = CONTENT[lang].hero;
           {t.lead}
         </p>
 
+        <!-- Barra de acciones: lo primero que necesita un reclutador o el jurado. -->
+        <ul class="no-print mt-9 flex flex-wrap gap-3" aria-label={t.actionsLabel} data-hero>
+          {
+            cvs.map((cv, i) => (
+              <li>
+                <a
+                  href={cv.href}
+                  hreflang={cv.hreflang}
+                  download
+                  class:list={['btn', i === 0 ? 'btn-primary' : 'btn-quiet']}
+                >
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                    <path
+                      d="M7 1.5v8M3.5 6 7 9.5 10.5 6M2 12.5h10"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                    />
+                  </svg>
+                  {cv.label}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a
+              href={localePath(lang, 'ppp')}
+              class:list={['btn', cvs.length ? 'btn-quiet' : 'btn-primary']}
+            >
+              {t.actions.ppp}
+            </a>
+          </li>
+          <li>
+            <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-quiet">
+              {t.actions.linkedin}
+              <span class="sr-only">({all.contact.newTab})</span>
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 9 9 3M4.2 3H9v4.8" stroke="currentColor" stroke-width="1.5"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+
         <dl class="mt-12 border-t border-line-soft" data-hero>
           {
             t.facts.map((fact) => (
-              <div class="grid grid-cols-1 gap-1 border-b border-line-soft py-4 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
-                <dt class="text-[0.9375rem] text-ink-3">{fact.k}</dt>
+              <div class="grid grid-cols-1 gap-1 border-b border-line-soft py-3.5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6">
+                <dt class="text-[0.9375rem] text-ink-2">{fact.k}</dt>
                 <dd class="text-[0.9375rem] text-ink sm:text-base">{fact.v}</dd>
               </div>
             ))
@@ -62,7 +120,7 @@ const t = CONTENT[lang].hero;
 
   <a
     href="#enseeiht"
-    class="no-print absolute inset-x-0 bottom-9 mx-auto flex w-fit flex-col items-center gap-2 text-[0.8125rem] text-ink-3 transition-colors duration-300 hover:text-ink"
+    class="no-print absolute inset-x-0 bottom-8 mx-auto hidden w-fit flex-col items-center gap-2 text-[0.8125rem] text-ink-2 transition-colors duration-300 hover:text-ink sm:flex"
   >
     <span>{t.scrollCue}</span>
     <svg

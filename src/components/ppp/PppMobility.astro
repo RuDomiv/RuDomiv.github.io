@@ -1,0 +1,23 @@
+---
+import Section from '../Section.astro';
+import { type Locale } from '../../i18n/content';
+import { PPP_CONTENT } from '../../i18n/ppp';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = PPP_CONTENT[lang].mobility;
+const toc = PPP_CONTENT[lang].toc;
+---
+
+<!-- La doble titulacion es la movilidad de referencia. Los paises de cada
+     trayectoria profesional ya figuran en los planes A, B y C. -->
+<Section id="mobility" eyebrow={`04, ${toc.mobility}`} title={t.title} lead={t.lead}>
+  <div class="rounded-3xl bg-black p-8 text-white sm:p-10" data-reveal>
+    <p class="text-[0.875rem] font-medium text-white/60">{t.coreLabel}</p>
+    <h3 class="mt-3 text-[clamp(1.5rem,3.2vw,2.25rem)]">{t.coreTitle}</h3>
+    <p class="mt-4 max-w-3xl text-[1.0625rem] leading-[1.65] text-white/80">{t.coreText}</p>
+  </div>
+</Section>
