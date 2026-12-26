@@ -372,8 +372,8 @@
     }
   }
 
-  .bg-white .card,
-  section:not([class*='bg-']) .card {
+  .bg-white .card:not(.card-pending),
+  section:not([class*='bg-']) .card:not(.card-pending) {
     box-shadow: inset 0 0 0 1px var(--color-line);
   }
 

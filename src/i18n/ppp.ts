@@ -13,6 +13,7 @@ import type { Locale } from './content';
 export const PPP_SECTIONS = [
   'overview',
   'plans',
+  'market',
   'interviews',
   'mobility',
   'documents',
@@ -22,10 +23,9 @@ export type PppSectionId = (typeof PPP_SECTIONS)[number];
 
 /**
  * URL de inserción del elevator pitch (YouTube "embed", Vimeo "player"...).
- * Vacia: se muestra el marcador "Proximamente".
- * TODO(Ruslán): pegar la URL de inserción del video de 2 a 3 minutos en inglés.
+ * Si se deja vacia, se muestra el marcador "Proximamente".
  */
-export const PITCH_VIDEO_URL = '';
+export const PITCH_VIDEO_URL = 'https://www.youtube-nocookie.com/embed/eK51BuprVXw';
 
 /**
  * Archivos del centro de documentos, dentro de /public. Una tarjeta pasa a
@@ -51,6 +51,7 @@ export interface Interview {
   date: string;
   context: string;
   takeaways: string[];
+  /** Admite citas [[clave]]. */
   impact: string;
   /** Texto del enlace a la rueda de habilidades blandas, si la entrevista la cita. */
   wheelLink?: string;
@@ -67,7 +68,9 @@ export interface PppContent {
     videoPlaceholder: string;
     transcriptShow: string;
     transcriptHide: string;
-    transcript: string;
+    /** Aviso cuando la transcripcion es una traduccion del original en ingles. */
+    transcriptNote?: string;
+    transcript: string[];
     narrativeTitle: string;
     narrative: { label: string; text: string }[];
     statementLabel: string;
@@ -107,6 +110,23 @@ export interface PppContent {
       skills: string[];
     };
   };
+  /**
+   * Estudio de mercado. Las citas se escriben dentro del texto como
+   * [[clave]], con la clave de REFERENCES; el numero se calcula solo.
+   */
+  market: {
+    title: string;
+    lead: string;
+    stats: { value: string; text: string }[];
+    table: {
+      caption: string;
+      criterion: string;
+      companies: { nxp: string; airbus: string };
+      rows: { label: string; nxp: string; airbus: string }[];
+    };
+    cards: { title: string; text: string }[];
+    conclusion: string;
+  };
   interviews: {
     title: string;
     lead: string;
@@ -133,6 +153,8 @@ export interface PppContent {
     refsTitle: string;
     available: string;
     accessed: string;
+    /** Prefijo de cada cita [n] para lectores de pantalla. */
+    citeLabel: string;
     aiTitle: string;
     aiText: string;
   };
@@ -144,6 +166,8 @@ export interface PppContent {
  * TODO(Ruslán): revisar fechas de consulta y anadir las fuentes que uses.
  */
 export const REFERENCES: {
+  /** Clave para citar la fuente con [[clave]]; tambien da el ancla #ref-clave. */
+  key?: string;
   authors: string;
   title: string;
   container?: string;
@@ -192,7 +216,76 @@ export const REFERENCES: {
     url: 'https://www.anrt.asso.fr',
     accessed: { es: '18 de diciembre de 2026', en: 'Dec. 18, 2026', fr: '18 déc. 2026' },
   },
+  {
+    key: 'wsts',
+    authors: 'WSTS',
+    title: 'Global semiconductor market forecast, autumn 2026',
+    year: '2026',
+    url: 'https://www.wsts.org/esraCMS/extension/media/f/WST/7884/WSTS-Autumn-FC-Release-2026-12-01-draft.pdf',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
+  {
+    key: 'nxp-q3',
+    authors: 'NXP Semiconductors',
+    title: 'NXP Semiconductors reports third quarter 2026 results',
+    year: '2026',
+    url: 'https://media.nxp.com/news-releases/news-release-details/nxp-semiconductors-reports-third-quarter-2026-results',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
+  {
+    key: 'nxp-france',
+    authors: 'NXP Semiconductors',
+    title: 'NXP in France',
+    year: '2026',
+    url: 'https://www.nxp.com/company/about-nxp/worldwide-locations/france:FRANCE',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
+  {
+    key: 'nxp-toulouse',
+    authors: 'NXP Semiconductors',
+    title: 'NXP Toulouse, brochure',
+    year: '2023',
+    url: 'https://www.nxp.jp/docs/en/brochure/NXP-TOULOUSE-BROCHURE.pdf',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
+  {
+    key: 'sema',
+    authors: 'Le Journal des Entreprises',
+    title: 'Un nouveau laboratoire public-privé dédié à l’électronique des véhicules autonomes',
+    url: 'https://www.lejournaldesentreprises.com/article/un-nouveau-laboratoire-public-prive-dedie-lelectronique-des-vehicules-autonomes-447620',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
+  {
+    key: 'airbus-9m',
+    authors: 'Airbus',
+    title: 'Airbus reports nine-month (9m) 2026 results',
+    year: '2026',
+    url: 'https://www.airbus.com/en/newsroom/press-releases/2026-10-airbus-reports-nine-month-9m-2026-results',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
+  {
+    key: 'airbus-france',
+    authors: 'Airbus',
+    title: 'Airbus in France',
+    url: 'https://www.airbus.com/en/about-us/our-worldwide-presence/airbus-in-europe/airbus-in-france',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
+  {
+    key: 'cifre',
+    authors: 'Université PSL and ANRT',
+    title: 'Webinaire CIFRE COFRA, slides',
+    year: '2026',
+    url: 'https://static.psl.eu/sites/default/files/2026-07/Webinaire%20CIFRE%20COFRA%2007.04.26.pdf',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
+  },
 ];
+
+/** Numero IEEE de una fuente, por su posicion. Una clave desconocida detiene la compilacion. */
+export function refNumber(key: string): number {
+  const index = REFERENCES.findIndex((ref) => ref.key === key);
+  if (index < 0) throw new Error(`Referencia sin definir en REFERENCES: ${key}`);
+  return index + 1;
+}
 
 /** Resultados del test de personalidad (captura del 7 de octubre de 2026). */
 const TRAITS = [88, 91, 91, 95, 85];
@@ -232,6 +325,7 @@ const es: PppContent = {
   toc: {
     overview: 'Visión general',
     plans: 'Planes a cinco años',
+    market: 'Estudio de mercado',
     interviews: 'Entrevistas',
     mobility: 'Movilidad',
     documents: 'Documentos',
@@ -244,7 +338,20 @@ const es: PppContent = {
     videoPlaceholder: 'El video se publicará aquí antes del jurado de enero.',
     transcriptShow: 'Mostrar la transcripción',
     transcriptHide: 'Ocultar la transcripción',
-    transcript: 'La transcripción completa se publicará junto con el video.',
+    transcriptNote: 'Traducción al español del original en inglés.',
+    transcript: [
+      'Hola, soy Ruslán. Vengo de Bogotá, en Colombia, y desde septiembre vivo en Toulouse, donde hago una doble titulación en electrónica en el ENSEEIHT.',
+      'Lo que más disfruto es la electrónica analógica, la microelectrónica y los circuitos de señal mixta: los circuitos que conectan el mundo real con el digital.',
+      'Exploré la electrónica en Colombia, en la Universidad Javeriana, con cuatro proyectos. Un sistema de medición que detecta grietas diminutas en estructuras. Un circuito que lee las señales eléctricas de nuestros ojos y músculos. Un controlador de video en una FPGA. Y una tarjeta educativa que diseñé y construí, con sus propias guías de laboratorio.',
+      'Esa última dice mucho de mí, porque también me encanta enseñar. Fui asistente de docencia en tres asignaturas y formé al personal técnico de una empresa. Para mí, enseñar es la mejor profesión del mundo. Cuando alguien por fin entiende, y se apasiona por lo que estudia, siento una alegría difícil de explicar.',
+      'Entonces, ¿circuitos o docencia? No quise elegir solo, así que pregunté a tres personas con más experiencia que yo.',
+      'Una exdirectora de operaciones de Airbus nos dijo: conócete a ti mismo. Lo hice, y una respuesta fue clara: quiero diseñar circuitos. Por eso, mi plan A es diseñar circuitos integrados de señal mixta en NXP, en Europa.',
+      'Vine a Toulouse porque es la capital aeroespacial de Europa. Aquí conocí a Valentin Aumont, exalumno del N7 que gestiona la cuenta de Airbus en Capgemini. Me recordó que las competencias técnicas no bastan: las personas también importan. Airbus, aquí o en otro lugar de Europa, es mi plan B.',
+      'Y Daniel Jaramillo, mi profesor en Bogotá, me mostró que puedo tener ambas cosas. Hizo un doctorado industrial aquí en Francia y hoy enseña en la Javeriana. Me encantaría seguir su ejemplo. Ese es mi plan C, y mi sueño: un doctorado justo después de mi diploma, en NXP si puedo, y algún día, mi propia aula en Bogotá.',
+      'Mi primer paso es una práctica en el ENSEEIHT en junio de 2027, en microelectrónica y electrónica analógica. Después, espero, mi práctica de fin de estudios con NXP.',
+      'Todavía tengo mucho que aprender, y algún día quiero transmitirlo. Si quieres formar parte de ese camino, con un proyecto, una oportunidad o un consejo, me encantaría hablar contigo.',
+      'Gracias.',
+    ],
     narrativeTitle: 'Presente, pasado reciente y futuro',
     narrative: [
       {
@@ -266,7 +373,7 @@ const es: PppContent = {
   },
   plans: {
     title: 'Tres planes a cinco años',
-    lead: 'Tres vidas posibles: el camino principal, una alternativa real y el sueño a largo plazo.',
+    lead: 'Tres vidas posibles: mi sueño a largo plazo, el camino industrial y una alternativa real. Los hitos son objetivos.',
     labels: { role: 'Puesto', sector: 'Sector', country: 'País', milestones: 'Hitos' },
     items: [
       {
@@ -275,10 +382,10 @@ const es: PppContent = {
         title: 'Diseño de circuitos de señal mixta en NXP Semiconductors',
         role: 'Ingeniero de diseño de circuitos integrados de señal mixta',
         sector: 'Semiconductores',
-        country: 'Francia o España',
+        country: 'Francia y otras sedes europeas de NXP',
         milestones: [
-          { when: '2027', text: 'Práctica de 3 meses en electrónica analógica o de señal mixta.' },
-          { when: '2028', text: 'PFE en NXP: frontales analógicos, diseño de señal mixta y verificación.' },
+          { when: '2027', text: 'Práctica de 3 meses en el ENSEEIHT, en microelectrónica y electrónica analógica.' },
+          { when: '2028', text: 'PFE con NXP y el ENSEEIHT, en diseño analógico y de señal mixta.' },
           { when: '2028 a 2030', text: 'Primer empleo como ingeniero de diseño de señal mixta.' },
           { when: '2031', text: 'Responsable de bloques analógicos dentro de un circuito integrado.' },
         ],
@@ -291,7 +398,7 @@ const es: PppContent = {
         sector: 'Aeronáutica y espacio',
         country: 'Francia, y abierto a otros centros europeos',
         milestones: [
-          { when: '2027', text: 'Práctica en electrónica embebida o aviónica.' },
+          { when: '2027', text: 'Práctica de 3 meses en el ENSEEIHT, en microelectrónica y electrónica analógica.' },
           { when: '2028', text: 'PFE en Airbus: acondicionamiento de señal y FPGA en VHDL.' },
           { when: '2028 a 2030', text: 'Ingeniero de hardware embebido en equipos de alta fiabilidad.' },
           { when: '2031', text: 'Integración de sistemas de aviónica de alta fiabilidad.' },
@@ -299,14 +406,15 @@ const es: PppContent = {
       },
       {
         key: 'C',
-        label: 'Plan C, sueño a largo plazo',
+        label: 'Plan C, mi sueño',
         title: 'Doctorado industrial CIFRE y docencia en la Pontificia Universidad Javeriana',
         role: 'Doctorando CIFRE, después profesor en mi universidad de origen',
         sector: 'Investigación en semiconductores y enseñanza superior',
         country: 'Francia para el doctorado, Colombia para la docencia',
         milestones: [
-          { when: '2028', text: 'PFE en un equipo de I+D de semiconductores.' },
-          { when: '2028 a 2031', text: 'Doctorado CIFRE con una empresa líder como NXP y un laboratorio asociado.' },
+          { when: '2027', text: 'Práctica de 3 meses en el ENSEEIHT, en microelectrónica y electrónica analógica.' },
+          { when: '2028', text: 'PFE con NXP y el ENSEEIHT, en diseño analógico y de señal mixta.' },
+          { when: '2028 a 2031', text: 'Doctorado CIFRE justo después del diploma, con NXP como objetivo y un laboratorio asociado.' },
           { when: 'Después', text: 'Experiencia en la industria.' },
           { when: 'A largo plazo', text: 'Profesor en la Pontificia Universidad Javeriana, en Bogotá.' },
         ],
@@ -349,6 +457,63 @@ const es: PppContent = {
       ],
     },
   },
+  market: {
+    title: 'Estudio de mercado',
+    lead: 'Toulouse es un buen punto de partida: NXP diseña allí circuitos de señal mixta y colabora con mi escuela.',
+    stats: [
+      { value: '+19,9\u00a0%', text: 'Mercado mundial de circuitos analógicos en 2026, previsión [[wsts]]' },
+      { value: '+19\u00a0%', text: 'Ingresos de NXP en el tercer trimestre de 2026, 3790 millones de dólares [[nxp-q3]]' },
+      { value: '9310', text: 'Aviones comerciales pendientes de entrega en Airbus, septiembre de 2026 [[airbus-9m]]' },
+    ],
+    table: {
+      caption: 'Comparación entre NXP y Airbus',
+      criterion: 'Criterio',
+      companies: { nxp: 'NXP', airbus: 'Airbus' },
+      rows: [
+        {
+          label: 'Motor principal',
+          nxp: 'Automoción, cerca del 55\u00a0% de los ingresos del tercer trimestre de 2026 [[nxp-q3]]',
+          airbus: 'Aviones comerciales, 36\u202f700 millones de euros en nueve meses [[airbus-9m]]',
+        },
+        {
+          label: 'Presencia en Francia',
+          nxp: 'Unas 1250 personas, 5 sedes [[nxp-france]]',
+          airbus: 'Más de 56\u202f000 personas [[airbus-france]]',
+        },
+        {
+          label: 'Puesto objetivo',
+          nxp: 'Ingeniero de diseño de circuitos de señal mixta',
+          airbus: 'Ingeniero de hardware de aviónica',
+        },
+        {
+          label: 'Lo que aporto',
+          nxp: 'Proyectos del sensor al ADC, Cadence, ADS',
+          airbus: 'Acondicionamiento de señal, VHDL, diseño de PCB',
+        },
+        {
+          label: 'Lo que me falta',
+          nxp: 'Diseño y verificación de circuitos integrados en la industria',
+          airbus: 'Experiencia con equipos de alta fiabilidad',
+        },
+        {
+          label: 'Riesgo principal',
+          nxp: 'Dependencia del sector del automóvil',
+          airbus: 'Interrupciones en la cadena de suministro [[airbus-9m]]',
+        },
+      ],
+    },
+    cards: [
+      {
+        title: 'NXP y mi escuela',
+        text: 'NXP Toulouse cita al ENSEEIHT, a Toulouse INP y al laboratorio LAPLACE entre sus socios [[nxp-toulouse]]. NXP y LAPLACE crearon además un laboratorio común, SEMA [[sema]].',
+      },
+      {
+        title: 'El doctorado CIFRE',
+        text: 'Abierto a cualquier nacionalidad, con un salario bruto mínimo de 27\u202f600\u00a0€ al año en 2026. No se puede haber trabajado más de nueve meses en la empresa, así que el doctorado debe prepararse durante el PFE [[cifre]].',
+      },
+    ],
+    conclusion: 'Una práctica en el ENSEEIHT y un PFE con NXP mantienen abiertos el trabajo en la industria y mi sueño de enseñar.',
+  },
   interviews: {
     title: 'Entrevistas con referentes',
     lead: 'Tres conversaciones con profesionales, a través de la red de egresados AIN7, los eventos del N7 y mi universidad de origen.',
@@ -361,9 +526,9 @@ const es: PppContent = {
         context: 'Mesa redonda de networking de AIN7, con unos diez estudiantes.',
         takeaways: [
           'El crecimiento profesional a largo plazo depende de conocerse a uno mismo y de aprender durante toda la vida, no solo de las competencias técnicas iniciales.',
-          'La pasión auténtica y la claridad de propósito destacan en grandes organizaciones aeroespaciales como Airbus.',
+          'La pasión auténtica y la claridad de propósito destacan en las grandes empresas.',
         ],
-        impact: 'Reforzó mi interés por Airbus, mi plan B, y me impulsó a evaluar con honestidad mis habilidades blandas.',
+        impact: 'Me impulsó a conocerme mejor. Hoy sé que me apasionan la microelectrónica, la electrónica analógica y el diseño de circuitos de señal mixta. Esa claridad refuerza mi plan A.',
         wheelLink: 'Ver mi rueda de habilidades blandas',
       },
       {
@@ -375,7 +540,7 @@ const es: PppContent = {
           'Las empresas valoran el doctorado industrial (CIFRE) porque une la investigación académica con las restricciones concretas de la industria.',
           'Más allá del rigor técnico, el networking y las habilidades blandas orientadas al cliente son decisivos para progresar en la consultoría y el sector aeroespacial.',
         ],
-        impact: 'Validó directamente mi plan C: hacer un doctorado industrial CIFRE antes de pasar a la academia.',
+        impact: 'Respalda dos planes. Su trabajo con Airbus me mostró que el networking y las habilidades blandas son decisivos en el sector aeroespacial, mi plan B. También validó mi plan C: empezar un doctorado industrial CIFRE justo después de mi diploma de ingeniero.',
       },
       {
         name: 'Daniel Jaramillo',
@@ -387,7 +552,7 @@ const es: PppContent = {
           'Colaborar con un socio industrial mantiene la investigación ligada a aplicaciones reales y abre la puerta a patentes y estándares, además de las publicaciones tradicionales.',
           'En lo personal, un doctorado en el extranjero es emocionalmente exigente y suele limitar el tiempo con los seres queridos. La resiliencia, la paciencia de familia y amigos y una buena mentoría son esenciales.',
         ],
-        impact: 'Es mi principal referente para el plan C: un doctorado industrial en Francia, por ejemplo con NXP, seguido de una carrera de docencia e investigación en la Javeriana.',
+        impact: 'Es mi principal referente para el plan C. Mi objetivo es hacer el doctorado industrial en NXP, empresa que colabora con el N7 [[nxp-toulouse]], y después enseñar e investigar en la Javeriana.',
       },
     ],
   },
@@ -418,9 +583,10 @@ const es: PppContent = {
     refsTitle: 'Referencias',
     available: 'Disponible en',
     accessed: 'Consultado el',
+    citeLabel: 'Referencia',
     aiTitle: 'Transparencia sobre el uso de IA',
     aiText:
-      'La estructura del código de este ePortfolio, así como los borradores de varios textos, se elaboraron con la asistencia de Claude (Anthropic), un modelo de IA generativa, utilizado para refactorizar el código y proponer redacciones. Revisé, corregí y validé todo el contenido; los datos, los planes y las decisiones son míos.',
+      'La estructura del código de este ePortfolio, así como los borradores de varios textos, se elaboraron con la asistencia de Claude (Anthropic), un modelo de IA generativa, utilizado para refactorizar el código y proponer redacciones. Claude también ayudó con la búsqueda de fuentes del estudio de mercado y con las diapositivas. Revisé, corregí y validé todo el contenido; los datos, los planes y las decisiones son míos.',
   },
 };
 
@@ -444,6 +610,7 @@ const en: PppContent = {
   toc: {
     overview: 'Overview',
     plans: 'Five-year plans',
+    market: 'Market study',
     interviews: 'Interviews',
     mobility: 'Mobility',
     documents: 'Documents',
@@ -456,7 +623,19 @@ const en: PppContent = {
     videoPlaceholder: 'The video will be published here before the January jury.',
     transcriptShow: 'Show transcript',
     transcriptHide: 'Hide transcript',
-    transcript: 'The full transcript will be published together with the video.',
+    transcript: [
+      'Hi, I’m Ruslán. I come from Bogotá, in Colombia, and since September I have been living in Toulouse, where I am doing a double degree in electronics at ENSEEIHT.',
+      'What I enjoy most is analog electronics, microelectronics and mixed-signal circuits: the circuits that connect the real world to the digital one.',
+      'I explored electronics in Colombia, at Javeriana University, through four projects. A measurement system that detects tiny cracks in structures. A circuit that reads the electrical signals of our eyes and muscles. A video controller on an FPGA. And a teaching board that I designed and built, with its own lab guides.',
+      'That last one says a lot about me, because I also love to teach. I was a teaching assistant for three courses, and I trained the technical staff of a company. For me, teaching is the best profession in the world. When someone finally understands, and becomes passionate about what they are studying, I feel a joy that is hard to explain.',
+      'So, circuits or teaching? I did not want to choose alone, so I asked three people with more experience than me.',
+      'A former Operations Director at Airbus told us: know yourself. I did, and one answer was clear: I want to design circuits. So my Plan A is to design mixed-signal chips at NXP, in Europe.',
+      'I came to Toulouse because it is the aerospace capital of Europe. Here I met Valentin Aumont, an N7 alumnus who manages the Airbus account at Capgemini. He reminded me that technical skills are not enough: people matter too. Airbus, here or elsewhere in Europe, is my Plan B.',
+      'And Daniel Jaramillo, my professor in Bogotá, showed me that I can have both. He did an industrial PhD here in France, and today he teaches at Javeriana. I would love to follow his example. That is my Plan C, and my dream: a PhD right after my degree, at NXP if I can, and one day, my own classroom in Bogotá.',
+      'My first step is an internship at ENSEEIHT in June 2027, in microelectronics and analog electronics. Then, I hope, my final internship with NXP.',
+      'I still have a lot to learn, and one day I want to pass it on. If you would like to be part of that road, with a project, an opportunity or a piece of advice, I would love to talk with you.',
+      'Thank you.',
+    ],
     narrativeTitle: 'Present, recent past and future',
     narrative: [
       {
@@ -478,7 +657,7 @@ const en: PppContent = {
   },
   plans: {
     title: 'Three five-year plans',
-    lead: 'Three possible lives: the core path, a real alternative and the long-term dream.',
+    lead: 'Three possible lives: my long-term dream, the industry path and a real alternative. The milestones are goals.',
     labels: { role: 'Role', sector: 'Sector', country: 'Country', milestones: 'Milestones' },
     items: [
       {
@@ -487,10 +666,10 @@ const en: PppContent = {
         title: 'Mixed-signal circuit design at NXP Semiconductors',
         role: 'Mixed-signal integrated circuit design engineer',
         sector: 'Semiconductors',
-        country: 'France or Spain',
+        country: 'France and other NXP sites in Europe',
         milestones: [
-          { when: '2027', text: '3-month internship in analog or mixed-signal electronics.' },
-          { when: '2028', text: 'End-of-studies internship (PFE) at NXP: analog front-ends, mixed-signal design and verification.' },
+          { when: '2027', text: '3-month internship at ENSEEIHT, in microelectronics and analog electronics.' },
+          { when: '2028', text: 'End-of-studies internship (PFE) with NXP and ENSEEIHT, in analog and mixed-signal design.' },
           { when: '2028 to 2030', text: 'First role as a mixed-signal design engineer.' },
           { when: '2031', text: 'Owner of analog blocks within an integrated circuit.' },
         ],
@@ -503,7 +682,7 @@ const en: PppContent = {
         sector: 'Aerospace',
         country: 'France, and open to other European sites',
         milestones: [
-          { when: '2027', text: 'Internship in embedded electronics or avionics.' },
+          { when: '2027', text: '3-month internship at ENSEEIHT, in microelectronics and analog electronics.' },
           { when: '2028', text: 'PFE at Airbus: signal conditioning and FPGA design in VHDL.' },
           { when: '2028 to 2030', text: 'Embedded hardware engineer on high-reliability equipment.' },
           { when: '2031', text: 'Integration of high-reliability avionics systems.' },
@@ -511,14 +690,15 @@ const en: PppContent = {
       },
       {
         key: 'C',
-        label: 'Plan C, long-term dream',
+        label: 'Plan C, my dream',
         title: 'CIFRE industrial PhD and teaching at Pontificia Universidad Javeriana',
         role: 'CIFRE PhD candidate, then professor at my home university',
         sector: 'Semiconductor research and higher education',
         country: 'France for the PhD, Colombia for teaching',
         milestones: [
-          { when: '2028', text: 'PFE in a semiconductor R&D team.' },
-          { when: '2028 to 2031', text: 'CIFRE PhD with a leading company such as NXP and a partner laboratory.' },
+          { when: '2027', text: '3-month internship at ENSEEIHT, in microelectronics and analog electronics.' },
+          { when: '2028', text: 'End-of-studies internship (PFE) with NXP and ENSEEIHT, in analog and mixed-signal design.' },
+          { when: '2028 to 2031', text: 'CIFRE PhD right after my degree, with NXP as my goal and a partner laboratory.' },
           { when: 'Then', text: 'Industry experience.' },
           { when: 'Long term', text: 'Professor at Pontificia Universidad Javeriana, in Bogotá.' },
         ],
@@ -561,6 +741,63 @@ const en: PppContent = {
       ],
     },
   },
+  market: {
+    title: 'Market study',
+    lead: 'Toulouse is a strong place to start: NXP designs mixed-signal chips there and works with my school.',
+    stats: [
+      { value: '+19.9%', text: 'Worldwide analog chip market in 2026, forecast [[wsts]]' },
+      { value: '+19%', text: 'NXP revenue in the third quarter of 2026, $3.79 billion [[nxp-q3]]' },
+      { value: '9,310', text: 'Commercial aircraft in the Airbus backlog, September 2026 [[airbus-9m]]' },
+    ],
+    table: {
+      caption: 'NXP and Airbus compared',
+      criterion: 'Criterion',
+      companies: { nxp: 'NXP', airbus: 'Airbus' },
+      rows: [
+        {
+          label: 'Main driver',
+          nxp: 'Automotive, about 55% of Q3 2026 revenue [[nxp-q3]]',
+          airbus: 'Commercial aircraft, €36.7 billion in nine months [[airbus-9m]]',
+        },
+        {
+          label: 'Presence in France',
+          nxp: 'About 1,250 people, 5 sites [[nxp-france]]',
+          airbus: 'More than 56,000 people [[airbus-france]]',
+        },
+        {
+          label: 'Target role',
+          nxp: 'Mixed-signal circuit design engineer',
+          airbus: 'Avionics hardware engineer',
+        },
+        {
+          label: 'What I bring',
+          nxp: 'Sensor-to-ADC projects, Cadence, ADS',
+          airbus: 'Signal conditioning, VHDL, PCB design',
+        },
+        {
+          label: 'What I still need',
+          nxp: 'Industrial chip design and verification',
+          airbus: 'Experience with high-reliability equipment',
+        },
+        {
+          label: 'Main risk',
+          nxp: 'Dependence on the car industry',
+          airbus: 'Supply chain disruption [[airbus-9m]]',
+        },
+      ],
+    },
+    cards: [
+      {
+        title: 'NXP and my school',
+        text: 'NXP Toulouse names ENSEEIHT, Toulouse INP and the LAPLACE laboratory among its partners [[nxp-toulouse]]. NXP and LAPLACE also created a joint laboratory, SEMA [[sema]].',
+      },
+      {
+        title: 'The CIFRE PhD',
+        text: 'Open to any nationality, with a minimum gross salary of €27,600 a year in 2026. Candidates cannot have worked for the company for more than nine months, so the PhD should be prepared during the end-of-studies internship [[cifre]].',
+      },
+    ],
+    conclusion: 'An internship at ENSEEIHT and a PFE with NXP keep both a job in industry and my dream of teaching open.',
+  },
   interviews: {
     title: 'Role model interviews',
     lead: 'Three conversations with professionals, through the AIN7 alumni network, N7 events and my home university.',
@@ -573,9 +810,9 @@ const en: PppContent = {
         context: 'AIN7 networking roundtable, with about ten students.',
         takeaways: [
           'Long-term career growth depends on continuous self-awareness and lifelong learning, not just initial technical skills.',
-          'Authentic passion and clarity of purpose stand out in large aerospace organizations like Airbus.',
+          'Authentic passion and clarity of purpose stand out in large companies.',
         ],
-        impact: 'Reinforced my interest in Airbus, my Plan B, and pushed me to assess my soft skills honestly.',
+        impact: 'It pushed me to know myself better. Today I know that my passion is microelectronics, analog electronics and mixed-signal circuit design. That clarity strengthens my Plan A.',
         wheelLink: 'See my soft skills wheel',
       },
       {
@@ -587,7 +824,7 @@ const en: PppContent = {
           'Companies actively value the industrial PhD (CIFRE) format because it bridges academic research with concrete industrial constraints.',
           'Beyond technical rigor, networking and client-oriented soft skills are decisive for career progression in consulting and aerospace.',
         ],
-        impact: 'Directly validated my Plan C: pursuing a CIFRE industrial PhD before transitioning to academia.',
+        impact: 'It supports two plans. His work with Airbus showed me that networking and soft skills are decisive in aerospace, my Plan B. It also validated my Plan C: starting a CIFRE industrial PhD right after my engineering degree.',
       },
       {
         name: 'Daniel Jaramillo',
@@ -599,7 +836,7 @@ const en: PppContent = {
           'Collaborating with an industrial partner keeps research anchored in real-world applications, opening doors to patents and industry standards alongside traditional publications.',
           'On the personal side, a PhD abroad is emotionally demanding and often limits time with loved ones. Resilience, patience from family and friends, and strong mentorship are essential.',
         ],
-        impact: 'He is my main role model for Plan C: an industrial PhD in France, for example with NXP, followed by a teaching and research career at Javeriana.',
+        impact: 'He is my main role model for Plan C. My goal is an industrial PhD at NXP, a company that works with N7 [[nxp-toulouse]], and then a teaching and research career at Javeriana.',
       },
     ],
   },
@@ -630,9 +867,10 @@ const en: PppContent = {
     refsTitle: 'References',
     available: 'Available',
     accessed: 'Accessed',
+    citeLabel: 'Reference',
     aiTitle: 'AI transparency note',
     aiText:
-      'The code structure of this ePortfolio, as well as drafts of several texts, were produced with the assistance of Claude (Anthropic), a generative AI model, used to refactor the code and suggest wording. I reviewed, corrected and validated all content; the data, plans and decisions are my own.',
+      'The code structure of this ePortfolio, as well as drafts of several texts, were produced with the assistance of Claude (Anthropic), a generative AI model, used to refactor the code and suggest wording. Claude also helped with finding sources for the market study and with the slides. I reviewed, corrected and validated all content; the data, plans and decisions are my own.',
   },
 };
 
@@ -656,6 +894,7 @@ const fr: PppContent = {
   toc: {
     overview: 'Vue d’ensemble',
     plans: 'Plans à cinq ans',
+    market: 'Étude de marché',
     interviews: 'Entretiens',
     mobility: 'Mobilité',
     documents: 'Documents',
@@ -668,7 +907,20 @@ const fr: PppContent = {
     videoPlaceholder: 'La vidéo sera publiée ici avant le jury de janvier.',
     transcriptShow: 'Afficher la transcription',
     transcriptHide: 'Masquer la transcription',
-    transcript: 'La transcription complète sera publiée avec la vidéo.',
+    transcriptNote: 'Traduction française de l’original en anglais.',
+    transcript: [
+      'Bonjour, je m’appelle Ruslán. Je viens de Bogotá, en Colombie, et depuis septembre je vis à Toulouse, où je prépare un double diplôme en électronique à l’ENSEEIHT.',
+      'Ce que je préfère, c’est l’électronique analogique, la microélectronique et les circuits à signaux mixtes : les circuits qui relient le monde réel au monde numérique.',
+      'J’ai exploré l’électronique en Colombie, à l’université Javeriana, à travers quatre projets. Un système de mesure qui détecte de minuscules fissures dans des structures. Un circuit qui lit les signaux électriques de nos yeux et de nos muscles. Un contrôleur vidéo sur FPGA. Et une carte pédagogique que j’ai conçue et fabriquée, avec ses propres guides de laboratoire.',
+      'Cette dernière en dit long sur moi, car j’aime aussi enseigner. J’ai été assistant d’enseignement dans trois matières et j’ai formé le personnel technique d’une entreprise. Pour moi, enseigner est le plus beau métier du monde. Quand quelqu’un comprend enfin, et se passionne pour ce qu’il étudie, je ressens une joie difficile à expliquer.',
+      'Alors, les circuits ou l’enseignement ? Je ne voulais pas choisir seul, j’ai donc interrogé trois personnes plus expérimentées que moi.',
+      'Une ancienne directrice des opérations d’Airbus nous a dit : connais-toi toi-même. Je l’ai fait, et une réponse était claire : je veux concevoir des circuits. Mon plan A est donc de concevoir des circuits intégrés à signaux mixtes chez NXP, en Europe.',
+      'Je suis venu à Toulouse parce que c’est la capitale européenne de l’aérospatial. J’y ai rencontré Valentin Aumont, un ancien élève du N7 qui gère le compte Airbus chez Capgemini. Il m’a rappelé que les compétences techniques ne suffisent pas : l’humain compte aussi. Airbus, ici ou ailleurs en Europe, est mon plan B.',
+      'Et Daniel Jaramillo, mon professeur à Bogotá, m’a montré que je peux avoir les deux. Il a fait une thèse industrielle ici, en France, et enseigne aujourd’hui à la Javeriana. J’aimerais beaucoup suivre son exemple. C’est mon plan C, et mon rêve : une thèse juste après mon diplôme, chez NXP si je le peux, et un jour, ma propre salle de classe à Bogotá.',
+      'Ma première étape est un stage à l’ENSEEIHT en juin 2027, en microélectronique et en électronique analogique. Ensuite, je l’espère, mon stage de fin d’études avec NXP.',
+      'J’ai encore beaucoup à apprendre, et un jour je veux le transmettre. Si vous souhaitez faire partie de ce chemin, avec un projet, une opportunité ou un conseil, je serais ravi d’échanger avec vous.',
+      'Merci.',
+    ],
     narrativeTitle: 'Présent, passé récent et futur',
     narrative: [
       {
@@ -690,7 +942,7 @@ const fr: PppContent = {
   },
   plans: {
     title: 'Trois plans à cinq ans',
-    lead: 'Trois vies possibles : la trajectoire principale, une véritable alternative et le rêve à long terme.',
+    lead: 'Trois vies possibles : mon rêve à long terme, la voie industrielle et une vraie alternative. Les étapes sont des objectifs.',
     labels: { role: 'Poste', sector: 'Secteur', country: 'Pays', milestones: 'Étapes' },
     items: [
       {
@@ -699,10 +951,10 @@ const fr: PppContent = {
         title: 'Conception de circuits à signaux mixtes chez NXP Semiconductors',
         role: 'Ingénieur conception de circuits intégrés à signaux mixtes',
         sector: 'Semi-conducteurs',
-        country: 'France ou Espagne',
+        country: 'France et autres sites européens de NXP',
         milestones: [
-          { when: '2027', text: 'Stage de 3 mois en électronique analogique ou à signaux mixtes.' },
-          { when: '2028', text: 'PFE chez NXP : frontaux analogiques, conception à signaux mixtes et vérification.' },
+          { when: '2027', text: 'Stage de 3 mois à l’ENSEEIHT, en microélectronique et électronique analogique.' },
+          { when: '2028', text: 'PFE avec NXP et l’ENSEEIHT, en conception analogique et à signaux mixtes.' },
           { when: '2028 à 2030', text: 'Premier poste d’ingénieur conception à signaux mixtes.' },
           { when: '2031', text: 'Responsable de blocs analogiques au sein d’un circuit intégré.' },
         ],
@@ -715,7 +967,7 @@ const fr: PppContent = {
         sector: 'Aéronautique et spatial',
         country: 'France, et ouvert à d’autres sites européens',
         milestones: [
-          { when: '2027', text: 'Stage en électronique embarquée ou en avionique.' },
+          { when: '2027', text: 'Stage de 3 mois à l’ENSEEIHT, en microélectronique et électronique analogique.' },
           { when: '2028', text: 'PFE chez Airbus : conditionnement de signal et FPGA en VHDL.' },
           { when: '2028 à 2030', text: 'Ingénieur matériel embarqué sur des équipements à haute fiabilité.' },
           { when: '2031', text: 'Intégration de systèmes avioniques à haute fiabilité.' },
@@ -723,14 +975,15 @@ const fr: PppContent = {
       },
       {
         key: 'C',
-        label: 'Plan C, rêve à long terme',
+        label: 'Plan C, mon rêve',
         title: 'Thèse CIFRE et enseignement à la Pontificia Universidad Javeriana',
         role: 'Doctorant CIFRE, puis professeur dans mon université d’origine',
         sector: 'Recherche en semi-conducteurs et enseignement supérieur',
         country: 'France pour la thèse, Colombie pour l’enseignement',
         milestones: [
-          { when: '2028', text: 'PFE dans une équipe R&D en semi-conducteurs.' },
-          { when: '2028 à 2031', text: 'Thèse CIFRE avec un leader comme NXP et un laboratoire partenaire.' },
+          { when: '2027', text: 'Stage de 3 mois à l’ENSEEIHT, en microélectronique et électronique analogique.' },
+          { when: '2028', text: 'PFE avec NXP et l’ENSEEIHT, en conception analogique et à signaux mixtes.' },
+          { when: '2028 à 2031', text: 'Thèse CIFRE juste après le diplôme, avec NXP comme objectif et un laboratoire partenaire.' },
           { when: 'Ensuite', text: 'Expérience dans l’industrie.' },
           { when: 'À long terme', text: 'Professeur à la Pontificia Universidad Javeriana, à Bogotá.' },
         ],
@@ -773,6 +1026,63 @@ const fr: PppContent = {
       ],
     },
   },
+  market: {
+    title: 'Étude de marché',
+    lead: 'Toulouse est un bon point de départ : NXP y conçoit des circuits à signaux mixtes et collabore avec mon école.',
+    stats: [
+      { value: '+19,9\u00a0%', text: 'Marché mondial des circuits analogiques en 2026, prévision [[wsts]]' },
+      { value: '+19\u00a0%', text: 'Chiffre d’affaires de NXP au troisième trimestre 2026, 3,79 milliards de dollars [[nxp-q3]]' },
+      { value: '9\u202f310', text: 'Avions commerciaux en carnet chez Airbus, septembre 2026 [[airbus-9m]]' },
+    ],
+    table: {
+      caption: 'Comparaison entre NXP et Airbus',
+      criterion: 'Critère',
+      companies: { nxp: 'NXP', airbus: 'Airbus' },
+      rows: [
+        {
+          label: 'Moteur principal',
+          nxp: 'Automobile, environ 55\u00a0% du chiffre d’affaires du troisième trimestre 2026 [[nxp-q3]]',
+          airbus: 'Avions commerciaux, 36,7 milliards d’euros en neuf mois [[airbus-9m]]',
+        },
+        {
+          label: 'Présence en France',
+          nxp: 'Environ 1\u202f250 personnes, 5 sites [[nxp-france]]',
+          airbus: 'Plus de 56\u202f000 personnes [[airbus-france]]',
+        },
+        {
+          label: 'Poste visé',
+          nxp: 'Ingénieur conception de circuits à signaux mixtes',
+          airbus: 'Ingénieur matériel avionique',
+        },
+        {
+          label: 'Ce que j’apporte',
+          nxp: 'Projets du capteur à l’ADC, Cadence, ADS',
+          airbus: 'Conditionnement de signal, VHDL, conception de PCB',
+        },
+        {
+          label: 'Ce qui me manque',
+          nxp: 'Conception et vérification de circuits intégrés dans l’industrie',
+          airbus: 'Expérience des équipements à haute fiabilité',
+        },
+        {
+          label: 'Risque principal',
+          nxp: 'Dépendance au secteur automobile',
+          airbus: 'Perturbations de la chaîne d’approvisionnement [[airbus-9m]]',
+        },
+      ],
+    },
+    cards: [
+      {
+        title: 'NXP et mon école',
+        text: 'NXP Toulouse cite l’ENSEEIHT, Toulouse INP et le laboratoire LAPLACE parmi ses partenaires [[nxp-toulouse]]. NXP et LAPLACE ont aussi créé un laboratoire commun, SEMA [[sema]].',
+      },
+      {
+        title: 'La thèse CIFRE',
+        text: 'Ouvert à toute nationalité, avec un salaire brut minimum de 27\u202f600\u00a0€ par an en 2026. Il ne faut pas avoir travaillé plus de neuf mois dans l’entreprise : la thèse doit donc se préparer pendant le PFE [[cifre]].',
+      },
+    ],
+    conclusion: 'Un stage à l’ENSEEIHT et un PFE avec NXP gardent ouverts l’emploi dans l’industrie et mon rêve d’enseigner.',
+  },
   interviews: {
     title: 'Entretiens avec des professionnels',
     lead: 'Trois échanges avec des professionnels, grâce au réseau des diplômés AIN7, aux événements du N7 et à mon université d’origine.',
@@ -785,9 +1095,9 @@ const fr: PppContent = {
         context: 'Table ronde de networking de l’AIN7, avec une dizaine d’étudiants.',
         takeaways: [
           'L’évolution de carrière à long terme repose sur la connaissance de soi et l’apprentissage tout au long de la vie, pas seulement sur les compétences techniques initiales.',
-          'Une passion authentique et des objectifs clairs font la différence dans de grandes organisations aérospatiales comme Airbus.',
+          'Une passion authentique et des objectifs clairs font la différence dans les grandes entreprises.',
         ],
-        impact: 'Cet échange a renforcé mon intérêt pour Airbus, mon plan B, et m’a poussé à évaluer honnêtement mes soft skills.',
+        impact: 'Cet échange m’a poussé à mieux me connaître. Aujourd’hui, je sais que ma passion est la microélectronique, l’électronique analogique et la conception de circuits à signaux mixtes. Cette clarté renforce mon plan A.',
         wheelLink: 'Voir ma roue des soft skills',
       },
       {
@@ -799,7 +1109,7 @@ const fr: PppContent = {
           'Les entreprises apprécient la thèse industrielle (CIFRE), car elle relie la recherche académique aux contraintes concrètes de l’industrie.',
           'Au-delà de la rigueur technique, le réseau et les soft skills orientées client sont décisifs pour évoluer dans le conseil et l’aérospatial.',
         ],
-        impact: 'Cet échange a directement validé mon plan C : réaliser une thèse CIFRE avant de rejoindre le monde académique.',
+        impact: 'Cet échange soutient deux plans. Son travail avec Airbus m’a montré que le réseau et les soft skills sont décisifs dans l’aérospatial, mon plan B. Il a aussi validé mon plan C : commencer une thèse CIFRE juste après mon diplôme d’ingénieur.',
       },
       {
         name: 'Daniel Jaramillo',
@@ -811,7 +1121,7 @@ const fr: PppContent = {
           'Collaborer avec un partenaire industriel ancre la recherche dans des applications réelles et ouvre la voie à des brevets et à des normes, en plus des publications traditionnelles.',
           'Sur le plan personnel, une thèse à l’étranger est exigeante émotionnellement et limite souvent le temps passé avec ses proches. La résilience, la patience de la famille et des amis et un bon mentorat sont essentiels.',
         ],
-        impact: 'Il est mon principal modèle pour le plan C : une thèse industrielle en France, par exemple avec NXP, suivie d’une carrière d’enseignement et de recherche à la Javeriana.',
+        impact: 'Il est mon principal modèle pour le plan C. Mon objectif est une thèse industrielle chez NXP, entreprise qui collabore avec le N7 [[nxp-toulouse]], puis une carrière d’enseignement et de recherche à la Javeriana.',
       },
     ],
   },
@@ -842,9 +1152,10 @@ const fr: PppContent = {
     refsTitle: 'Références',
     available: 'Disponible sur',
     accessed: 'Consulté le',
+    citeLabel: 'Référence',
     aiTitle: 'Note de transparence sur l’IA',
     aiText:
-      'La structure du code de cet ePortfolio, ainsi que les brouillons de plusieurs textes, ont été réalisés avec l’aide de Claude (Anthropic), un modèle d’IA générative, utilisé pour restructurer le code et proposer des formulations. J’ai relu, corrigé et validé l’ensemble du contenu ; les données, les plans et les décisions sont les miens.',
+      'La structure du code de cet ePortfolio, ainsi que les brouillons de plusieurs textes, ont été réalisés avec l’aide de Claude (Anthropic), un modèle d’IA générative, utilisé pour restructurer le code et proposer des formulations. Claude a également aidé à rechercher les sources de l’étude de marché et à préparer les diapositives. J’ai relu, corrigé et validé l’ensemble du contenu ; les données, les plans et les décisions sont les miens.',
   },
 };
 

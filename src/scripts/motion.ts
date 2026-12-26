@@ -212,7 +212,12 @@ if (!prefersReducedMotion) {
 
 // La altura del documento cambio: los disparadores que quedan por debajo
 // apuntarian a posiciones equivocadas si no se recalculan.
-window.addEventListener('layout:change', () => ScrollTrigger.refresh());
+window.addEventListener('layout:change', () => {
+  // Lenis limita el destino a la altura que conoce: sin medir de nuevo, un salto
+  // a contenido recien desplegado se queda corto.
+  lenis?.resize();
+  ScrollTrigger.refresh();
+});
 
 // Con un dialogo modal abierto, la rueda no debe desplazar la pagina de fondo.
 window.addEventListener('scroll:lock', () => lenis?.stop());

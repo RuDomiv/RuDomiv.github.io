@@ -1,5 +1,6 @@
 ---
 import Section from '../Section.astro';
+import CitedText from './CitedText.astro';
 import { type Locale } from '../../i18n/content';
 import { PPP_CONTENT } from '../../i18n/ppp';
 
@@ -13,7 +14,7 @@ const toc = PPP_CONTENT[lang].toc;
 ---
 
 <!-- Una tarjeta numerada por entrevista: quien, contexto, aprendizajes e impacto. -->
-<Section id="interviews" eyebrow={`03, ${toc.interviews}`} title={t.title} lead={t.lead} class="bg-surface">
+<Section id="interviews" eyebrow={`04, ${toc.interviews}`} title={t.title} lead={t.lead}>
   <ol class="grid gap-6 lg:grid-cols-3" data-stagger>
     {
       t.items.map((item, i) => (
@@ -32,7 +33,7 @@ const toc = PPP_CONTENT[lang].toc;
           </ul>
 
           <h4 class="mt-6 text-[0.875rem] font-medium tracking-normal text-ink-2">{t.labels.impact}</h4>
-          <p class="mt-2 text-[1rem] leading-[1.6]">{item.impact}</p>
+          <p class="mt-2 text-[1rem] leading-[1.6]"><CitedText lang={lang} text={item.impact} /></p>
           {item.wheelLink && (
             <a href="#soft-skills" class="link-accent mt-3 inline-block text-[0.9375rem]">
               {item.wheelLink}

@@ -1,0 +1,26 @@
+---
+import { type Locale } from '../../i18n/content';
+import { PPP_CONTENT, refNumber } from '../../i18n/ppp';
+
+interface Props {
+  lang: Locale;
+  text: string;
+}
+
+const { lang, text } = Astro.props;
+const label = PPP_CONTENT[lang].references.citeLabel;
+
+// "texto [[clave]] texto": las posiciones impares son claves de REFERENCES. El
+// espacio previo a la cita pasa a ser duro, para que [n] no quede sola.
+const parts = text.split(/ ?\[\[([a-z0-9-]+)\]\]/);
+---
+
+{
+  parts.map((part, i) =>
+    i % 2 === 0 ? (
+      part
+    ) : (
+      <>&nbsp;<a href={`#ref-${part}`} class="cite link-accent tnum"><span class="sr-only">{label} </span>[{refNumber(part)}]</a></>
+    )
+  )
+}

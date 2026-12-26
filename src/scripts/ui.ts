@@ -177,4 +177,28 @@ document.querySelectorAll('details').forEach((details) =>
   details.addEventListener('toggle', () => emit('layout:change'))
 );
 
+// Una cita [n] apunta a una entrada dentro de <details>: hay que abrirlo antes
+// de saltar. En fase de captura, para adelantarse al scroll suave de motion.ts.
+const revealTarget = (hash: string) => {
+  const details = document.getElementById(hash.slice(1))?.closest('details');
+  if (!details || details.open) return;
+  details.open = true;
+  emit('layout:change');
+};
+
+document.addEventListener(
+  'click',
+  (event) => {
+    const link = (event.target as Element | null)?.closest?.('a[href^="#ref-"]');
+    if (link) revealTarget(link.getAttribute('href') ?? '');
+  },
+  true
+);
+
+// Llegada directa con el ancla en la URL.
+if (location.hash.startsWith('#ref-')) {
+  revealTarget(location.hash);
+  document.getElementById(location.hash.slice(1))?.scrollIntoView();
+}
+
 export {};

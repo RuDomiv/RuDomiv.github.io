@@ -12,7 +12,7 @@ const t = PPP_CONTENT[lang].references;
 ---
 
 <!-- Plegado por defecto con <details>: nativo, accesible por teclado y sin JS. -->
-<Section id="references" eyebrow="06" title={t.title} lead={t.lead}>
+<Section id="references" eyebrow="07" title={t.title} lead={t.lead} class="bg-surface">
   <details class="refs" data-reveal>
     <summary>{t.summary}</summary>
 
@@ -22,7 +22,7 @@ const t = PPP_CONTENT[lang].references;
         <ol class="ieee-list mt-4">
           {
             REFERENCES.map((ref, i) => (
-              <li>
+              <li id={ref.key && `ref-${ref.key}`} class="scroll-mt-28">
                 <span class="tnum" aria-hidden="true">[{i + 1}]</span>
                 <p>
                   {ref.authors}, “{ref.title},”

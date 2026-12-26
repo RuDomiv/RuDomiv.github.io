@@ -27,6 +27,7 @@ const hasVideo = Boolean(PITCH_VIDEO_URL);
               title={t.videoTitle}
               class="absolute inset-0 h-full w-full"
               loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
               allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowfullscreen
             />
@@ -58,7 +59,10 @@ const hasVideo = Boolean(PITCH_VIDEO_URL);
         </button>
       </figcaption>
       <div id="pitch-transcript" class="mt-4 rounded-2xl bg-white p-6 text-[1rem] leading-[1.65] text-ink-2" hidden>
-        {t.transcript}
+        {t.transcriptNote && <p class="mb-4 text-[0.875rem] italic">{t.transcriptNote}</p>}
+        <div class="space-y-4">
+          {t.transcript.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
       </div>
     </figure>
 

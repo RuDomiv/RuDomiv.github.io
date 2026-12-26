@@ -43,9 +43,9 @@ menú desplegable.
 Las anclas anteriores (`#proyectos`, `#experiencia`, `#formacion`...) se
 conservan, así que ningún enlace existente se rompe.
 
-El **PPP** tiene página propia en `/es/ppp/`, `/en/ppp/` y `/fr/ppp/`, con seis
+El **PPP** tiene página propia en `/es/ppp/`, `/en/ppp/` y `/fr/ppp/`, con siete
 apartados: visión general y elevator pitch, tres planes a cinco años y
-autoconocimiento, entrevistas, movilidad, documentos, y
+autoconocimiento, estudio de mercado, entrevistas, movilidad, documentos, y
 referencias IEEE con la nota de transparencia sobre IA. Su texto vive en
 [`src/i18n/ppp.ts`](src/i18n/ppp.ts).
 
@@ -70,6 +70,8 @@ se cambian en `CV_FILES` ([content.ts](src/i18n/content.ts)) y en
 - **Video del pitch:** pega la URL de inserción en `PITCH_VIDEO_URL`
   ([ppp.ts](src/i18n/ppp.ts)).
 - **Entrevistas:** se editan en `interviews.items` de `ppp.ts`.
+- **Citas:** escribe `[[clave]]` dentro del texto, con la `key` de la fuente en
+  `REFERENCES`; el número `[n]` y el enlace se generan solos.
 - **Rueda de habilidades blandas:** imagen `soft-skills-wheel.webp`; si cambia,
   actualiza también los valores de `SOFT_SKILLS_SCORES` en `ppp.ts`.
 - **Retrato:** `foto.jpg`, recortado a 4:5 con `object-fit: cover`.
@@ -206,7 +208,6 @@ Marcados en el código con `TODO(Ruslán)`:
 
 - Subir las cartas de motivación y las diapositivas del PPP
   (ver tabla de `public/`). Los CV en inglés y francés ya están.
-- Grabar el elevator pitch y pegar su URL en `PITCH_VIDEO_URL`.
 - Revisar los STAR de los proyectos (situación, tarea y resultado se redactaron
   a partir de las descripciones existentes) y añadir cifras o aprendizajes.
 - Añadir fotos, esquemas y repositorios en `PROJECT_MEDIA`.
