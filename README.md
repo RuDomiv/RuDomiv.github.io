@@ -206,8 +206,8 @@ ahí `SITE` si usas un dominio propio.
 
 Marcados en el código con `TODO(Ruslán)`:
 
-- Subir las cartas de motivación y las diapositivas del PPP
-  (ver tabla de `public/`). Los CV en inglés y francés ya están.
+- Subir las cartas de motivación (ver tabla de `public/`). Los CV y las
+  diapositivas del PPP ya están.
 - Revisar los STAR de los proyectos (situación, tarea y resultado se redactaron
   a partir de las descripciones existentes) y añadir cifras o aprendizajes.
 - Añadir fotos, esquemas y repositorios en `PROJECT_MEDIA`.

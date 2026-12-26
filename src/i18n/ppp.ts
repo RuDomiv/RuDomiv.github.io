@@ -211,10 +211,11 @@ export const REFERENCES: {
     accessed: { es: '18 de diciembre de 2026', en: 'Dec. 18, 2026', fr: '18 déc. 2026' },
   },
   {
+    key: 'anrt',
     authors: 'ANRT',
     title: 'Le dispositif CIFRE',
-    url: 'https://www.anrt.asso.fr',
-    accessed: { es: '18 de diciembre de 2026', en: 'Dec. 18, 2026', fr: '18 déc. 2026' },
+    url: 'https://www.anrt.asso.fr/fr/le-dispositif-cifre-7844',
+    accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
   },
   {
     key: 'wsts',
@@ -271,11 +272,11 @@ export const REFERENCES: {
     accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
   },
   {
-    key: 'cifre',
-    authors: 'Université PSL and ANRT',
-    title: 'Webinaire CIFRE COFRA, slides',
+    key: 'anrt-guide',
+    authors: 'ANRT',
+    title: 'Cifre, guide pratique de l’utilisateur',
     year: '2026',
-    url: 'https://static.psl.eu/sites/default/files/2026-07/Webinaire%20CIFRE%20COFRA%2007.04.26.pdf',
+    url: 'https://www.anrt.asso.fr/sites/default/files/2026-09/Cifre_Guide_pratique_de_lutilisateur_Sept.2026.pdf',
     accessed: { es: '26 de diciembre de 2026', en: 'Dec. 26, 2026', fr: '26 déc. 2026' },
   },
 ];
@@ -459,7 +460,7 @@ const es: PppContent = {
   },
   market: {
     title: 'Estudio de mercado',
-    lead: 'Toulouse es un buen punto de partida: NXP diseña allí circuitos de señal mixta y colabora con mi escuela.',
+    lead: 'Toulouse es un buen punto de partida: NXP tiene allí un centro de diseño y colabora con mi escuela.',
     stats: [
       { value: '+19,9\u00a0%', text: 'Mercado mundial de circuitos analógicos en 2026, previsión [[wsts]]' },
       { value: '+19\u00a0%', text: 'Ingresos de NXP en el tercer trimestre de 2026, 3790 millones de dólares [[nxp-q3]]' },
@@ -505,11 +506,11 @@ const es: PppContent = {
     cards: [
       {
         title: 'NXP y mi escuela',
-        text: 'NXP Toulouse cita al ENSEEIHT, a Toulouse INP y al laboratorio LAPLACE entre sus socios [[nxp-toulouse]]. NXP y LAPLACE crearon además un laboratorio común, SEMA [[sema]].',
+        text: 'NXP Toulouse trabaja en radar, electrificación del vehículo y gestión de potencia y de baterías. El centro de NXP en Grenoble desarrolla circuitos analógicos y de señal mixta [[nxp-france]]. NXP Toulouse cita al ENSEEIHT, a Toulouse INP y al laboratorio LAPLACE entre sus socios [[nxp-toulouse]]. NXP y LAPLACE crearon además un laboratorio común, SEMA [[sema]].',
       },
       {
         title: 'El doctorado CIFRE',
-        text: 'Abierto a cualquier nacionalidad, con un salario bruto mínimo de 27\u202f600\u00a0€ al año en 2026. No se puede haber trabajado más de nueve meses en la empresa, así que el doctorado debe prepararse durante el PFE [[cifre]].',
+        text: 'Abierto a cualquier nacionalidad, con un salario bruto mínimo de 27\u202f600\u00a0€ al año en 2026 [[anrt]]. La guía de la ANRT excluye a quien ya lleve más de nueve meses contratado por la empresa al presentar la solicitud [[anrt-guide]], así que conviene preparar el doctorado durante el PFE.',
       },
     ],
     conclusion: 'Una práctica en el ENSEEIHT y un PFE con NXP mantienen abiertos el trabajo en la industria y mi sueño de enseñar.',
@@ -743,7 +744,7 @@ const en: PppContent = {
   },
   market: {
     title: 'Market study',
-    lead: 'Toulouse is a strong place to start: NXP designs mixed-signal chips there and works with my school.',
+    lead: 'Toulouse is a strong place to start: NXP has a design centre there and works with my school.',
     stats: [
       { value: '+19.9%', text: 'Worldwide analog chip market in 2026, forecast [[wsts]]' },
       { value: '+19%', text: 'NXP revenue in the third quarter of 2026, $3.79 billion [[nxp-q3]]' },
@@ -789,11 +790,11 @@ const en: PppContent = {
     cards: [
       {
         title: 'NXP and my school',
-        text: 'NXP Toulouse names ENSEEIHT, Toulouse INP and the LAPLACE laboratory among its partners [[nxp-toulouse]]. NXP and LAPLACE also created a joint laboratory, SEMA [[sema]].',
+        text: 'NXP Toulouse works on radar, vehicle electrification, and power and battery management. NXP’s Grenoble site develops analog and mixed-signal circuits [[nxp-france]]. NXP Toulouse names ENSEEIHT, Toulouse INP and the LAPLACE laboratory among its partners [[nxp-toulouse]]. NXP and LAPLACE also created a joint laboratory, SEMA [[sema]].',
       },
       {
         title: 'The CIFRE PhD',
-        text: 'Open to any nationality, with a minimum gross salary of €27,600 a year in 2026. Candidates cannot have worked for the company for more than nine months, so the PhD should be prepared during the end-of-studies internship [[cifre]].',
+        text: 'Open to any nationality, with a minimum gross salary of €27,600 a year in 2026 [[anrt]]. ANRT’s guide excludes candidates already hired by the company for more than nine months when they apply [[anrt-guide]], so it is wise to prepare the PhD during the end-of-studies internship.',
       },
     ],
     conclusion: 'An internship at ENSEEIHT and a PFE with NXP keep both a job in industry and my dream of teaching open.',
@@ -1028,7 +1029,7 @@ const fr: PppContent = {
   },
   market: {
     title: 'Étude de marché',
-    lead: 'Toulouse est un bon point de départ : NXP y conçoit des circuits à signaux mixtes et collabore avec mon école.',
+    lead: 'Toulouse est un bon point de départ : NXP y possède un centre de conception et collabore avec mon école.',
     stats: [
       { value: '+19,9\u00a0%', text: 'Marché mondial des circuits analogiques en 2026, prévision [[wsts]]' },
       { value: '+19\u00a0%', text: 'Chiffre d’affaires de NXP au troisième trimestre 2026, 3,79 milliards de dollars [[nxp-q3]]' },
@@ -1074,11 +1075,11 @@ const fr: PppContent = {
     cards: [
       {
         title: 'NXP et mon école',
-        text: 'NXP Toulouse cite l’ENSEEIHT, Toulouse INP et le laboratoire LAPLACE parmi ses partenaires [[nxp-toulouse]]. NXP et LAPLACE ont aussi créé un laboratoire commun, SEMA [[sema]].',
+        text: 'NXP Toulouse travaille sur le radar, l’électrification des véhicules et la gestion de puissance et de batteries. Le site NXP de Grenoble développe des circuits analogiques et à signaux mixtes [[nxp-france]]. NXP Toulouse cite l’ENSEEIHT, Toulouse INP et le laboratoire LAPLACE parmi ses partenaires [[nxp-toulouse]]. NXP et LAPLACE ont aussi créé un laboratoire commun, SEMA [[sema]].',
       },
       {
         title: 'La thèse CIFRE',
-        text: 'Ouvert à toute nationalité, avec un salaire brut minimum de 27\u202f600\u00a0€ par an en 2026. Il ne faut pas avoir travaillé plus de neuf mois dans l’entreprise : la thèse doit donc se préparer pendant le PFE [[cifre]].',
+        text: 'Ouvert à toute nationalité, avec un salaire brut minimum de 27\u202f600\u00a0€ par an en 2026 [[anrt]]. Le guide de l’ANRT exclut les candidats déjà embauchés par l’entreprise depuis plus de neuf mois au moment de la demande [[anrt-guide]] : mieux vaut donc préparer la thèse pendant le PFE.',
       },
     ],
     conclusion: 'Un stage à l’ENSEEIHT et un PFE avec NXP gardent ouverts l’emploi dans l’industrie et mon rêve d’enseigner.',
