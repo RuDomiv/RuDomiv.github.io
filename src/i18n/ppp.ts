@@ -8,7 +8,7 @@
  * las constantes de abajo (URL o archivo en /public).
  */
 
-import type { Locale, Status } from './content';
+import type { Locale } from './content';
 
 export const PPP_SECTIONS = [
   'overview',
@@ -48,9 +48,12 @@ export interface Interview {
   /** Nombre, o cargo si la persona no se nombra. */
   name: string;
   role: string;
+  date: string;
   context: string;
-  /** TODO(Ruslán): faltan los aprendizajes de la entrevista con Daniel Jaramillo. */
-  takeaways?: string[];
+  takeaways: string[];
+  impact: string;
+  /** Texto del enlace a la rueda de habilidades blandas, si la entrevista la cita. */
+  wheelLink?: string;
 }
 
 export interface PppContent {
@@ -93,13 +96,21 @@ export interface PppContent {
       source: string;
       traits: { name: string; value: number }[];
       reading: string;
-      more: { label: string; status: Status }[];
+    };
+    wheel: {
+      title: string;
+      lead: string;
+      alt: string;
+      open: string;
+      columns: { skill: string; current: string; target: string };
+      /** En el mismo orden que SOFT_SKILLS_SCORES. */
+      skills: string[];
     };
   };
   interviews: {
     title: string;
     lead: string;
-    takeawaysLabel: string;
+    labels: { context: string; takeaways: string; impact: string };
     items: Interview[];
   };
   mobility: {
@@ -185,6 +196,21 @@ export const REFERENCES: {
 
 /** Resultados del test de personalidad (captura del 7 de octubre de 2026). */
 const TRAITS = [88, 91, 91, 95, 85];
+
+/** Imagen de la rueda de habilidades blandas, dentro de /public. */
+export const SOFT_SKILLS_WHEEL = 'soft-skills-wheel.webp';
+
+/** Valores leidos de la rueda: autoevaluacion actual y objetivo, sobre 10. */
+export const SOFT_SKILLS_SCORES = [
+  { current: 9, target: 9 },
+  { current: 9, target: 9 },
+  { current: 8, target: 9 },
+  { current: 8, target: 9 },
+  { current: 8, target: 9 },
+  { current: 7, target: 8 },
+  { current: 7, target: 8 },
+  { current: 6, target: 8 },
+];
 
 // ---------------------------------------------------------------------------
 // ESPANOL
@@ -304,40 +330,64 @@ const es: PppContent = {
       ],
       reading:
         'Un perfil orientado a las personas y a la planificación, coherente con mi experiencia docente y con el plan C.',
-      more: [
-        { label: 'Rueda de habilidades blandas', status: 'soon' },
+    },
+    wheel: {
+      title: 'Rueda de habilidades blandas',
+      lead: 'Autoevaluación de 1 (principiante) a 10 (dominio), con mi objetivo para los próximos uno o dos años.',
+      alt: 'Gráfico radial, en inglés, con mi autoevaluación de ocho habilidades blandas y el objetivo de desarrollo de cada una. Los valores figuran en la tabla contigua.',
+      open: 'Ampliar la imagen',
+      columns: { skill: 'Habilidad', current: 'Actual', target: 'Objetivo' },
+      skills: [
+        'Comunicación técnica y pedagógica',
+        'Adaptabilidad e interculturalidad',
+        'Trabajo en equipo y liderazgo',
+        'Resolución de problemas y pensamiento analítico',
+        'Rigor y atención al detalle',
+        'Gestión del tiempo y organización',
+        'Autonomía e iniciativa',
+        'Delegación',
       ],
     },
   },
   interviews: {
     title: 'Entrevistas con referentes',
     lead: 'Tres conversaciones con profesionales, a través de la red de egresados AIN7, los eventos del N7 y mi universidad de origen.',
-    takeawaysLabel: 'Lo que aprendí',
+    labels: { context: 'Contexto', takeaways: 'Aprendizajes clave', impact: 'Impacto en mi PPP' },
     items: [
       {
-        name: 'Exdirectora de operaciones en Airbus',
-        role: 'Head of FAL A350 Leadtime Reduction Platform',
-        context:
-          'Encuentro en un evento de AIN7, en el que pude interactuar con ella junto con otra decena de personas.',
+        name: 'Exdirectora de operaciones, Airbus',
+        role: 'Nombre omitido por privacidad',
+        date: 'Octubre de 2026',
+        context: 'Mesa redonda de networking de AIN7, con unos diez estudiantes.',
         takeaways: [
-          'Lo que más remarcó fue la capacidad de evolucionar: conocerse, comprenderse y seguir aprendiendo toda la vida.',
-          'No hay que sentir timidez por tener pasión.',
+          'El crecimiento profesional a largo plazo depende de conocerse a uno mismo y de aprender durante toda la vida, no solo de las competencias técnicas iniciales.',
+          'La pasión auténtica y la claridad de propósito destacan en grandes organizaciones aeroespaciales como Airbus.',
         ],
+        impact: 'Reforzó mi interés por Airbus, mi plan B, y me impulsó a evaluar con honestidad mis habilidades blandas.',
+        wheelLink: 'Ver mi rueda de habilidades blandas',
       },
       {
         name: 'Valentin Aumont',
         role: 'Client manager de Airbus en Capgemini, exalumno del N7',
-        context: 'Conversamos sobre mi proyecto de hacer un doctorado industrial.',
+        date: 'Octubre de 2026',
+        context: 'Conversación individual.',
         takeaways: [
-          'El doctorado industrial es muy buena idea y las empresas están interesadas en este formato.',
-          'Las habilidades blandas y las relaciones profesionales son muy importantes.',
+          'Las empresas valoran el doctorado industrial (CIFRE) porque une la investigación académica con las restricciones concretas de la industria.',
+          'Más allá del rigor técnico, el networking y las habilidades blandas orientadas al cliente son decisivos para progresar en la consultoría y el sector aeroespacial.',
         ],
+        impact: 'Validó directamente mi plan C: hacer un doctorado industrial CIFRE antes de pasar a la academia.',
       },
       {
         name: 'Daniel Jaramillo',
-        role: 'Profesor del Departamento de Electrónica, Pontificia Universidad Javeriana',
-        context:
-          'Profesor de mi universidad de origen. Hizo su doctorado en CentraleSupélec, en Francia, en colaboración con la empresa de telecomunicaciones Orange.',
+        role: 'Profesor, Pontificia Universidad Javeriana. Doctor en Telecomunicaciones, Supélec y Orange Labs',
+        date: 'Junio de 2026',
+        context: 'Profesor de mi universidad de origen. Hizo su doctorado en CentraleSupélec (antes Supélec), en Francia, con un convenio CIFRE de tres años con Orange Labs, cofinanciado por la ANRT.',
+        takeaways: [
+          'Un doctorado CIFRE exige equilibrar dos entornos distintos, el rigor teórico de la academia y las demandas prácticas de la industria, con buena gestión del tiempo y adaptabilidad.',
+          'Colaborar con un socio industrial mantiene la investigación ligada a aplicaciones reales y abre la puerta a patentes y estándares, además de las publicaciones tradicionales.',
+          'En lo personal, un doctorado en el extranjero es emocionalmente exigente y suele limitar el tiempo con los seres queridos. La resiliencia, la paciencia de familia y amigos y una buena mentoría son esenciales.',
+        ],
+        impact: 'Es mi principal referente para el plan C: un doctorado industrial en Francia, por ejemplo con NXP, seguido de una carrera de docencia e investigación en la Javeriana.',
       },
     ],
   },
@@ -370,7 +420,7 @@ const es: PppContent = {
     accessed: 'Consultado el',
     aiTitle: 'Transparencia sobre el uso de IA',
     aiText:
-      'La estructura del código de este ePortfolio, así como los borradores de varios textos y traducciones, se elaboraron con la asistencia de Claude (Anthropic), un modelo de IA generativa, utilizado para refactorizar el código, proponer redacciones y traducir entre español, inglés y francés. Revisé, corregí y validé todo el contenido; los datos, los planes y las decisiones son míos.',
+      'La estructura del código de este ePortfolio, así como los borradores de varios textos, se elaboraron con la asistencia de Claude (Anthropic), un modelo de IA generativa, utilizado para refactorizar el código y proponer redacciones. Revisé, corregí y validé todo el contenido; los datos, los planes y las decisiones son míos.',
   },
 };
 
@@ -492,40 +542,64 @@ const en: PppContent = {
       ],
       reading:
         'A people-oriented, planning-driven profile, consistent with my teaching experience and with Plan C.',
-      more: [
-        { label: 'Soft skills wheel', status: 'soon' },
+    },
+    wheel: {
+      title: 'Soft skills wheel',
+      lead: 'Self-assessment from 1 (novice) to 10 (mastery), with my target for the next one to two years.',
+      alt: 'Radar chart with my self-assessment of eight soft skills and the development target for each one. The values are listed in the adjacent table.',
+      open: 'Enlarge the image',
+      columns: { skill: 'Skill', current: 'Current', target: 'Target' },
+      skills: [
+        'Technical and pedagogical communication',
+        'Adaptability and interculturality',
+        'Teamwork and leadership',
+        'Problem solving and analytical thinking',
+        'Rigor and attention to detail',
+        'Time management and organization',
+        'Autonomy and initiative',
+        'Delegation',
       ],
     },
   },
   interviews: {
     title: 'Role model interviews',
     lead: 'Three conversations with professionals, through the AIN7 alumni network, N7 events and my home university.',
-    takeawaysLabel: 'What I learned',
+    labels: { context: 'Context', takeaways: 'Key takeaways', impact: 'Impact on my PPP' },
     items: [
       {
-        name: 'Former operations director at Airbus',
-        role: 'Head of FAL A350 Leadtime Reduction Platform',
-        context:
-          'We met at an AIN7 event, where I had the chance to interact with her alongside about ten other people.',
+        name: 'Former Operations Director, Airbus',
+        role: 'Name omitted for privacy',
+        date: 'October 2026',
+        context: 'AIN7 networking roundtable, with about ten students.',
         takeaways: [
-          'What she stressed most was the ability to evolve: knowing yourself, understanding yourself and learning throughout your life.',
-          'Nobody should feel shy about being passionate.',
+          'Long-term career growth depends on continuous self-awareness and lifelong learning, not just initial technical skills.',
+          'Authentic passion and clarity of purpose stand out in large aerospace organizations like Airbus.',
         ],
+        impact: 'Reinforced my interest in Airbus, my Plan B, and pushed me to assess my soft skills honestly.',
+        wheelLink: 'See my soft skills wheel',
       },
       {
         name: 'Valentin Aumont',
         role: 'Client manager for Airbus at Capgemini, N7 alumnus',
-        context: 'We talked about my plan to pursue an industrial PhD.',
+        date: 'October 2026',
+        context: 'One-to-one discussion.',
         takeaways: [
-          'An industrial PhD is a very good idea, and companies are interested in this format.',
-          'Soft skills and professional relationships are very important.',
+          'Companies actively value the industrial PhD (CIFRE) format because it bridges academic research with concrete industrial constraints.',
+          'Beyond technical rigor, networking and client-oriented soft skills are decisive for career progression in consulting and aerospace.',
         ],
+        impact: 'Directly validated my Plan C: pursuing a CIFRE industrial PhD before transitioning to academia.',
       },
       {
         name: 'Daniel Jaramillo',
-        role: 'Professor in the Department of Electronics, Pontificia Universidad Javeriana',
-        context:
-          'A professor at my home university. He completed his PhD at CentraleSupélec, in France, in collaboration with the telecommunications company Orange.',
+        role: 'Professor, Pontificia Universidad Javeriana. PhD in Telecommunications, Supélec and Orange Labs',
+        date: 'June 2026',
+        context: 'Professor at my home university. He completed his PhD at CentraleSupélec (formerly Supélec), in France, under a three-year CIFRE agreement with Orange Labs, co-funded by ANRT.',
+        takeaways: [
+          'Managing a CIFRE PhD means balancing two distinct environments, the theoretical rigor of academia and the practical demands of industry, which requires strong time management and adaptability.',
+          'Collaborating with an industrial partner keeps research anchored in real-world applications, opening doors to patents and industry standards alongside traditional publications.',
+          'On the personal side, a PhD abroad is emotionally demanding and often limits time with loved ones. Resilience, patience from family and friends, and strong mentorship are essential.',
+        ],
+        impact: 'He is my main role model for Plan C: an industrial PhD in France, for example with NXP, followed by a teaching and research career at Javeriana.',
       },
     ],
   },
@@ -558,7 +632,7 @@ const en: PppContent = {
     accessed: 'Accessed',
     aiTitle: 'AI transparency note',
     aiText:
-      'The code structure of this ePortfolio, as well as drafts of several texts and translations, were produced with the assistance of Claude (Anthropic), a generative AI model, used to refactor the code, suggest wording and translate between Spanish, English and French. I reviewed, corrected and validated all content; the data, plans and decisions are my own.',
+      'The code structure of this ePortfolio, as well as drafts of several texts, were produced with the assistance of Claude (Anthropic), a generative AI model, used to refactor the code and suggest wording. I reviewed, corrected and validated all content; the data, plans and decisions are my own.',
   },
 };
 
@@ -680,40 +754,64 @@ const fr: PppContent = {
       ],
       reading:
         'Un profil tourné vers les personnes et la planification, cohérent avec mon expérience d’enseignement et avec le plan C.',
-      more: [
-        { label: 'Roue des soft skills', status: 'soon' },
+    },
+    wheel: {
+      title: 'Roue des soft skills',
+      lead: 'Auto-évaluation de 1 (débutant) à 10 (maîtrise), avec mon objectif pour les un à deux ans à venir.',
+      alt: 'Graphique radar, en anglais, présentant mon auto-évaluation de huit soft skills et l’objectif de développement de chacune. Les valeurs figurent dans le tableau voisin.',
+      open: 'Agrandir l’image',
+      columns: { skill: 'Compétence', current: 'Actuel', target: 'Objectif' },
+      skills: [
+        'Communication technique et pédagogique',
+        'Adaptabilité et interculturalité',
+        'Travail en équipe et leadership',
+        'Résolution de problèmes et esprit analytique',
+        'Rigueur et souci du détail',
+        'Gestion du temps et organisation',
+        'Autonomie et initiative',
+        'Délégation',
       ],
     },
   },
   interviews: {
     title: 'Entretiens avec des professionnels',
     lead: 'Trois échanges avec des professionnels, grâce au réseau des diplômés AIN7, aux événements du N7 et à mon université d’origine.',
-    takeawaysLabel: 'Ce que j’ai appris',
+    labels: { context: 'Contexte', takeaways: 'Enseignements clés', impact: 'Impact sur mon PPP' },
     items: [
       {
-        name: 'Ancienne directrice des opérations chez Airbus',
-        role: 'Head of FAL A350 Leadtime Reduction Platform',
-        context:
-          'Rencontre lors d’un événement de l’AIN7, où j’ai pu échanger avec elle aux côtés d’une dizaine d’autres personnes.',
+        name: 'Ancienne directrice des opérations, Airbus',
+        role: 'Nom omis pour des raisons de confidentialité',
+        date: 'Octobre 2026',
+        context: 'Table ronde de networking de l’AIN7, avec une dizaine d’étudiants.',
         takeaways: [
-          'Elle a surtout insisté sur la capacité à évoluer : se connaître, se comprendre et continuer à apprendre toute la vie.',
-          'Il ne faut pas être timide lorsqu’on est passionné.',
+          'L’évolution de carrière à long terme repose sur la connaissance de soi et l’apprentissage tout au long de la vie, pas seulement sur les compétences techniques initiales.',
+          'Une passion authentique et des objectifs clairs font la différence dans de grandes organisations aérospatiales comme Airbus.',
         ],
+        impact: 'Cet échange a renforcé mon intérêt pour Airbus, mon plan B, et m’a poussé à évaluer honnêtement mes soft skills.',
+        wheelLink: 'Voir ma roue des soft skills',
       },
       {
         name: 'Valentin Aumont',
         role: 'Client manager d’Airbus chez Capgemini, ancien élève du N7',
-        context: 'Nous avons échangé sur mon projet de thèse industrielle.',
+        date: 'Octobre 2026',
+        context: 'Échange individuel.',
         takeaways: [
-          'La thèse industrielle est une très bonne idée et les entreprises s’y intéressent.',
-          'Les soft skills et les relations professionnelles sont très importantes.',
+          'Les entreprises apprécient la thèse industrielle (CIFRE), car elle relie la recherche académique aux contraintes concrètes de l’industrie.',
+          'Au-delà de la rigueur technique, le réseau et les soft skills orientées client sont décisifs pour évoluer dans le conseil et l’aérospatial.',
         ],
+        impact: 'Cet échange a directement validé mon plan C : réaliser une thèse CIFRE avant de rejoindre le monde académique.',
       },
       {
         name: 'Daniel Jaramillo',
-        role: 'Professeur au département d’électronique, Pontificia Universidad Javeriana',
-        context:
-          'Professeur dans mon université d’origine. Il a réalisé sa thèse à CentraleSupélec, en France, en collaboration avec l’entreprise de télécommunications Orange.',
+        role: 'Professeur, Pontificia Universidad Javeriana. Docteur en télécommunications, Supélec et Orange Labs',
+        date: 'Juin 2026',
+        context: 'Professeur dans mon université d’origine. Il a réalisé sa thèse à CentraleSupélec (anciennement Supélec), en France, dans le cadre d’une convention CIFRE de trois ans avec Orange Labs, cofinancée par l’ANRT.',
+        takeaways: [
+          'Mener une thèse CIFRE, c’est concilier deux environnements distincts, la rigueur théorique du monde académique et les exigences pratiques de l’industrie, ce qui demande une bonne gestion du temps et de l’adaptabilité.',
+          'Collaborer avec un partenaire industriel ancre la recherche dans des applications réelles et ouvre la voie à des brevets et à des normes, en plus des publications traditionnelles.',
+          'Sur le plan personnel, une thèse à l’étranger est exigeante émotionnellement et limite souvent le temps passé avec ses proches. La résilience, la patience de la famille et des amis et un bon mentorat sont essentiels.',
+        ],
+        impact: 'Il est mon principal modèle pour le plan C : une thèse industrielle en France, par exemple avec NXP, suivie d’une carrière d’enseignement et de recherche à la Javeriana.',
       },
     ],
   },
@@ -746,7 +844,7 @@ const fr: PppContent = {
     accessed: 'Consulté le',
     aiTitle: 'Note de transparence sur l’IA',
     aiText:
-      'La structure du code de cet ePortfolio, ainsi que les brouillons de plusieurs textes et traductions, ont été réalisés avec l’aide de Claude (Anthropic), un modèle d’IA générative, utilisé pour restructurer le code, proposer des formulations et traduire entre l’espagnol, l’anglais et le français. J’ai relu, corrigé et validé l’ensemble du contenu ; les données, les plans et les décisions sont les miens.',
+      'La structure du code de cet ePortfolio, ainsi que les brouillons de plusieurs textes, ont été réalisés avec l’aide de Claude (Anthropic), un modèle d’IA générative, utilisé pour restructurer le code et proposer des formulations. J’ai relu, corrigé et validé l’ensemble du contenu ; les données, les plans et les décisions sont les miens.',
   },
 };
 

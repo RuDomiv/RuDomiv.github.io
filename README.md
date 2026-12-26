@@ -69,8 +69,9 @@ se cambian en `CV_FILES` ([content.ts](src/i18n/content.ts)) y en
 
 - **Video del pitch:** pega la URL de inserción en `PITCH_VIDEO_URL`
   ([ppp.ts](src/i18n/ppp.ts)).
-- **Entrevistas:** se editan en `interviews.items` de `ppp.ts`; `takeaways` es
-  opcional y su bloque solo aparece si tiene contenido.
+- **Entrevistas:** se editan en `interviews.items` de `ppp.ts`.
+- **Rueda de habilidades blandas:** imagen `soft-skills-wheel.webp`; si cambia,
+  actualiza también los valores de `SOFT_SKILLS_SCORES` en `ppp.ts`.
 - **Retrato:** `foto.jpg`, recortado a 4:5 con `object-fit: cover`.
 
 ## Editar el contenido
@@ -206,9 +207,8 @@ Marcados en el código con `TODO(Ruslán)`:
 - Subir las cartas de motivación y las diapositivas del PPP
   (ver tabla de `public/`). Los CV en inglés y francés ya están.
 - Grabar el elevator pitch y pegar su URL en `PITCH_VIDEO_URL`.
-- Añadir los aprendizajes de la entrevista con Daniel Jaramillo en ppp.ts.
 - Revisar los STAR de los proyectos (situación, tarea y resultado se redactaron
   a partir de las descripciones existentes) y añadir cifras o aprendizajes.
 - Añadir fotos, esquemas y repositorios en `PROJECT_MEDIA`.
-- Definir el compromiso RSE en el N7 y la rueda de soft skills.
+- Definir el compromiso RSE en el N7.
 - Revisar las fechas de consulta de las referencias IEEE.
