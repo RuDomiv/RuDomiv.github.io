@@ -409,7 +409,7 @@ const es: Content = {
   projects: {
     eyebrow: 'Trabajo técnico',
     title: 'Proyectos',
-    lead: 'Nueve proyectos académicos y de laboratorio. Filtra por área, cambia a la vista de lista o abre cada uno para ver su desarrollo completo con el método STAR.',
+    lead: 'Proyectos académicos y de laboratorio, que puedes filtrar por área.',
     filterLabel: 'Filtrar proyectos por área',
     viewLabel: 'Modo de visualización',
     filters: {
@@ -419,7 +419,7 @@ const es: Content = {
       'fpga-dsp': 'FPGA y DSP',
     },
     views: { grid: 'Cuadrícula', list: 'Lista' },
-    statusText: 'Mostrando {n} de {total} proyectos',
+    statusText: 'Proyectos mostrados: {n}',
     details: 'Ver detalles',
     close: 'Cerrar',
     star: {
@@ -650,18 +650,18 @@ const es: Content = {
   pppTeaser: {
     eyebrow: 'Proyecto Personal y Profesional',
     title: 'Mi PPP',
-    text: 'Cómo quiero construir mi carrera: tres planes a cinco años, entrevistas con referentes del sector, mi movilidad internacional y los documentos que evalúa el jurado del N7.',
+    text: 'Cómo quiero construir mi carrera: tres planes a cinco años, entrevistas con referentes del sector, mi movilidad internacional y los documentos que acompañan mi proyecto.',
     points: [
       'Plan A: diseño de circuitos integrados de señal mixta en NXP Semiconductors',
       'Plan B: ingeniería de hardware aeroespacial en Airbus',
-      'Plan C: doctorado industrial CIFRE y, a largo plazo, docencia universitaria',
+      'Plan C: doctorado industrial CIFRE y, a largo plazo, profesor en la Pontificia Universidad Javeriana',
     ],
     cta: 'Explorar el PPP completo',
   },
   mobility: {
     eyebrow: 'Colombia y Francia',
     title: 'Doble titulación',
-    lead: 'Mi experiencia central de movilidad es la doble titulación entre la Pontificia Universidad Javeriana y el INP-ENSEEIHT: dos sistemas de ingeniería, tres idiomas de trabajo y un cambio de país en mitad de la carrera.',
+    lead: 'Mi experiencia central de movilidad es la doble titulación entre la Pontificia Universidad Javeriana y el INP-ENSEEIHT: dos sistemas de ingeniería, tres idiomas de trabajo y un cambio de país para seguir mis sueños.',
     routeLabel: 'Etapas de la doble titulación',
     route: [
       {
@@ -903,7 +903,7 @@ const en: Content = {
   projects: {
     eyebrow: 'Technical work',
     title: 'Projects',
-    lead: 'Nine academic and laboratory projects. Filter by area, switch to the list view or open each one to read its full STAR breakdown.',
+    lead: 'Academic and laboratory projects, which you can filter by area.',
     filterLabel: 'Filter projects by area',
     viewLabel: 'Display mode',
     filters: {
@@ -913,7 +913,7 @@ const en: Content = {
       'fpga-dsp': 'FPGA & DSP',
     },
     views: { grid: 'Grid', list: 'List' },
-    statusText: 'Showing {n} of {total} projects',
+    statusText: 'Projects shown: {n}',
     details: 'View details',
     close: 'Close',
     star: {
@@ -1136,18 +1136,18 @@ const en: Content = {
   pppTeaser: {
     eyebrow: 'Personal and Professional Project',
     title: 'My PPP',
-    text: 'How I intend to build my career: three five-year plans, interviews with role models in the field, my international mobility and the documents assessed by the N7 jury.',
+    text: 'How I intend to build my career: three five-year plans, interviews with role models in the field, my international mobility and the documents that support my project.',
     points: [
       'Plan A: mixed-signal integrated circuit design at NXP Semiconductors',
       'Plan B: aerospace hardware engineering at Airbus',
-      'Plan C: CIFRE industrial PhD and, in the long run, university teaching',
+      'Plan C: CIFRE industrial PhD and, in the long run, professor at Pontificia Universidad Javeriana',
     ],
     cta: 'Explore the full PPP',
   },
   mobility: {
     eyebrow: 'Colombia and France',
     title: 'Double degree',
-    lead: 'My core international mobility experience is the double degree between Pontificia Universidad Javeriana and INP-ENSEEIHT: two engineering systems, three working languages and a change of country halfway through my studies.',
+    lead: 'My core international mobility experience is the double degree between Pontificia Universidad Javeriana and INP-ENSEEIHT: two engineering systems, three working languages and a change of country to follow my dreams.',
     routeLabel: 'Stages of the double degree',
     route: [
       {
@@ -1389,7 +1389,7 @@ const fr: Content = {
   projects: {
     eyebrow: 'Travail technique',
     title: 'Projets',
-    lead: 'Neuf projets académiques et de laboratoire. Filtrez par domaine, passez en vue liste ou ouvrez chaque projet pour lire son développement complet selon la méthode STAR.',
+    lead: 'Projets académiques et de laboratoire, à filtrer par domaine.',
     filterLabel: 'Filtrer les projets par domaine',
     viewLabel: 'Mode d’affichage',
     filters: {
@@ -1399,7 +1399,7 @@ const fr: Content = {
       'fpga-dsp': 'FPGA et DSP',
     },
     views: { grid: 'Grille', list: 'Liste' },
-    statusText: '{n} projets affichés sur {total}',
+    statusText: 'Projets affichés : {n}',
     details: 'Voir le détail',
     close: 'Fermer',
     star: {
@@ -1627,18 +1627,18 @@ const fr: Content = {
   pppTeaser: {
     eyebrow: 'Projet Personnel et Professionnel',
     title: 'Mon PPP',
-    text: 'Comment je compte construire ma carrière : trois plans à cinq ans, des entretiens avec des professionnels du secteur, ma mobilité internationale et les documents évalués par le jury du N7.',
+    text: 'Comment je compte construire ma carrière : trois plans à cinq ans, des entretiens avec des professionnels du secteur, ma mobilité internationale et les documents qui accompagnent mon projet.',
     points: [
       'Plan A : conception de circuits intégrés à signaux mixtes chez NXP Semiconductors',
       'Plan B : ingénierie matérielle aérospatiale chez Airbus',
-      'Plan C : thèse CIFRE puis, à long terme, enseignement universitaire',
+      'Plan C : thèse CIFRE puis, à long terme, professeur à la Pontificia Universidad Javeriana',
     ],
     cta: 'Découvrir le PPP complet',
   },
   mobility: {
     eyebrow: 'Colombie et France',
     title: 'Double diplôme',
-    lead: 'Ma principale expérience de mobilité internationale est le double diplôme entre la Pontificia Universidad Javeriana et l’INP-ENSEEIHT : deux systèmes d’ingénierie, trois langues de travail et un changement de pays au milieu de mes études.',
+    lead: 'Ma principale expérience de mobilité internationale est le double diplôme entre la Pontificia Universidad Javeriana et l’INP-ENSEEIHT : deux systèmes d’ingénierie, trois langues de travail et un changement de pays pour suivre mes rêves.',
     routeLabel: 'Étapes du double diplôme',
     route: [
       {

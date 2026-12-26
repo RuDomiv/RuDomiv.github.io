@@ -91,9 +91,7 @@ if (projects) {
   const announce = (shown: number) => {
     if (!status) return;
     const template = status.dataset.template ?? '';
-    status.textContent = template
-      .replace('{n}', String(shown))
-      .replace('{total}', status.dataset.total ?? String(items.length));
+    status.textContent = template.replace('{n}', String(shown));
   };
 
   filterButtons.forEach((button) => {

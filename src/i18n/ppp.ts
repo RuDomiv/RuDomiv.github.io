@@ -2,7 +2,7 @@
  * Contenido de la pagina del PPP (Projet Personnel et Professionnel), en los
  * tres idiomas. Mismas convenciones de redaccion que `content.ts`.
  *
- * Los elementos aun no publicados (video, entrevistas, cartas, diapositivas)
+ * Los elementos aun no publicados (video, cartas, diapositivas)
  * se declaran con estado 'soon' o 'inProgress' y se muestran como tarjetas
  * "Proximamente", nunca como enlaces rotos. Para publicarlos basta con rellenar
  * las constantes de abajo (URL o archivo en /public).
@@ -38,35 +38,19 @@ export const DOCUMENT_FILES: Record<DocumentKey, string> = {
   letterFr: 'documentos/lettre-motivation-fr.pdf',
   letterEn: 'documentos/cover-letter-en.pdf',
   slides: 'documentos/ppp-soutenance.pdf',
-  reports: 'documentos/rapports.pdf',
 };
 
-export type DocumentKey = 'cvEn' | 'cvFr' | 'letterFr' | 'letterEn' | 'slides' | 'reports';
+export type DocumentKey = 'cvEn' | 'cvFr' | 'letterFr' | 'letterEn' | 'slides';
 
-/** Plan al que se alinea una entrevista o un proyecto de movilidad. */
 export type PlanKey = 'A' | 'B' | 'C';
 
 export interface Interview {
-  plan: PlanKey;
-  /** Perfil buscado: lo que se muestra mientras la entrevista no se ha hecho. */
-  profile: string;
-  sector: string;
-  channel: string;
-  /** Preguntas que guian la entrevista. */
-  questions: string[];
-  /**
-   * Se rellenan despues de la entrevista; la tarjeta pasa sola a "realizada".
-   * TODO(Ruslán): completar tras cada entrevista.
-   */
-  done?: {
-    name: string;
-    role: string;
-    company: string;
-    /** Formato N7: "Comunicacion personal (DD/MM/AAAA)". */
-    date: string;
-    takeaways: string[];
-    impact: string;
-  };
+  /** Nombre, o cargo si la persona no se nombra. */
+  name: string;
+  role: string;
+  context: string;
+  /** TODO(Ruslán): faltan los aprendizajes de la entrevista con Daniel Jaramillo. */
+  takeaways?: string[];
 }
 
 export interface PppContent {
@@ -115,16 +99,7 @@ export interface PppContent {
   interviews: {
     title: string;
     lead: string;
-    planLabel: string;
-    labels: {
-      profile: string;
-      sector: string;
-      channel: string;
-      questions: string;
-      date: string;
-      takeaways: string;
-      impact: string;
-    };
+    takeawaysLabel: string;
     items: Interview[];
   };
   mobility: {
@@ -147,8 +122,6 @@ export interface PppContent {
     refsTitle: string;
     available: string;
     accessed: string;
-    personalTitle: string;
-    personalText: string;
     aiTitle: string;
     aiText: string;
   };
@@ -171,14 +144,14 @@ export const REFERENCES: {
 }[] = [
   {
     authors: 'INP-ENSEEIHT',
-    title: 'CAM M1, Module 1: Design Thinking 4 Careers, PPP evaluation',
+    title: 'Design Thinking 4 Careers, PPP evaluation',
     medium: 'Course slides',
     place: 'Toulouse, France',
     year: '2026',
   },
   {
     authors: 'INP-ENSEEIHT',
-    title: 'CAM M1, Module 1, Class 5: ePortfolios and CVs review',
+    title: 'ePortfolios and CVs review',
     medium: 'Course slides',
     place: 'Toulouse, France',
     year: '2026',
@@ -221,12 +194,12 @@ const es: PppContent = {
   meta: {
     title: 'PPP, Proyecto Personal y Profesional, Ruslán Domínguez Ivanova',
     description:
-      'Proyecto Personal y Profesional de Ruslán Domínguez Ivanova, estudiante de M1 en el INP-ENSEEIHT: planes de carrera, entrevistas, movilidad y documentos de evaluación.',
+      'Proyecto Personal y Profesional de Ruslán Domínguez Ivanova, estudiante de M1 en el INP-ENSEEIHT: planes de carrera, entrevistas, movilidad y documentos.',
   },
   header: {
     eyebrow: 'Desarrollo profesional',
     title: 'Proyecto Personal y Profesional',
-    lead: 'Mi proyecto de carrera construido con el método de Design Thinking del módulo CAM M1: dónde estoy, de dónde vengo y hacia dónde quiero ir.',
+    lead: 'Mi proyecto de carrera construido con el método de Design Thinking: dónde estoy, de dónde vengo y hacia dónde quiero ir.',
     back: 'Volver al ePortfolio',
     tocLabel: 'En esta página',
   },
@@ -267,7 +240,7 @@ const es: PppContent = {
   },
   plans: {
     title: 'Tres planes a cinco años',
-    lead: 'Tres vidas posibles, trazadas con el ejercicio de los Odyssey Plans: el camino principal, una alternativa real y el sueño a largo plazo.',
+    lead: 'Tres vidas posibles: el camino principal, una alternativa real y el sueño a largo plazo.',
     labels: { role: 'Puesto', sector: 'Sector', country: 'País', milestones: 'Hitos' },
     items: [
       {
@@ -301,15 +274,15 @@ const es: PppContent = {
       {
         key: 'C',
         label: 'Plan C, sueño a largo plazo',
-        title: 'Doctorado industrial CIFRE y docencia universitaria',
-        role: 'Doctorando CIFRE, después profesor universitario',
+        title: 'Doctorado industrial CIFRE y docencia en la Pontificia Universidad Javeriana',
+        role: 'Doctorando CIFRE, después profesor en mi universidad de origen',
         sector: 'Investigación en semiconductores y enseñanza superior',
-        country: 'Francia, y abierto al extranjero',
+        country: 'Francia para el doctorado, Colombia para la docencia',
         milestones: [
           { when: '2028', text: 'PFE en un equipo de I+D de semiconductores.' },
           { when: '2028 a 2031', text: 'Doctorado CIFRE con una empresa líder como NXP y un laboratorio asociado.' },
           { when: 'Después', text: 'Experiencia en la industria.' },
-          { when: 'A largo plazo', text: 'Profesor universitario.' },
+          { when: 'A largo plazo', text: 'Profesor en la Pontificia Universidad Javeriana, en Bogotá.' },
         ],
         quote:
           'Educar a otros para que desarrollen su potencial y aporten al mundo es, para mí, la profesión con más sentido.',
@@ -317,7 +290,7 @@ const es: PppContent = {
     ],
     self: {
       title: 'Autoconocimiento',
-      lead: 'Resultados de las herramientas de autoevaluación del módulo.',
+      lead: 'Resultados de mis herramientas de autoevaluación.',
       typeLabel: 'Tipo de personalidad',
       type: 'ENFJ-A',
       typeName: 'Protagonista',
@@ -332,57 +305,39 @@ const es: PppContent = {
       reading:
         'Un perfil orientado a las personas y a la planificación, coherente con mi experiencia docente y con el plan C.',
       more: [
-        { label: 'Roles de equipo Belbin', status: 'soon' },
         { label: 'Rueda de habilidades blandas', status: 'soon' },
       ],
     },
   },
   interviews: {
     title: 'Entrevistas con referentes',
-    lead: 'Tres entrevistas con profesionales, una por plan, a través de My Job Glasses, la red de egresados AIN7 o los eventos del N7. Cada una se citará como comunicación personal.',
-    planLabel: 'Plan',
-    labels: {
-      profile: 'Perfil buscado',
-      sector: 'Sector',
-      channel: 'Canal previsto',
-      questions: 'Lo que quiero entender',
-      date: 'Fecha',
-      takeaways: 'Tres aprendizajes clave',
-      impact: 'Impacto en mi proyecto',
-    },
+    lead: 'Tres conversaciones con profesionales, a través de la red de egresados AIN7, los eventos del N7 y mi universidad de origen.',
+    takeawaysLabel: 'Lo que aprendí',
     items: [
       {
-        plan: 'A',
-        profile: 'Ingeniero de diseño de circuitos de señal mixta',
-        sector: 'Semiconductores',
-        channel: 'My Job Glasses',
-        questions: [
-          'Cómo se reparte una semana entre diseño, simulación y verificación.',
-          'Qué competencias se esperan de un ingeniero junior en señal mixta.',
-          'Cómo acceder a un PFE en un equipo de diseño de circuitos integrados.',
+        name: 'Exdirectora de operaciones en Airbus',
+        role: 'Head of FAL A350 Leadtime Reduction Platform',
+        context:
+          'Encuentro en un evento de AIN7, en el que pude interactuar con ella junto con otra decena de personas.',
+        takeaways: [
+          'Lo que más remarcó fue la capacidad de evolucionar: conocerse, comprenderse y seguir aprendiendo toda la vida.',
+          'No hay que sentir timidez por tener pasión.',
         ],
       },
       {
-        plan: 'B',
-        profile: 'Ingeniero de hardware de aviónica',
-        sector: 'Aeronáutica y espacio',
-        channel: 'Red de egresados AIN7',
-        questions: [
-          'Cómo influyen las exigencias de fiabilidad y certificación en el diseño de hardware.',
-          'Qué papel tienen las FPGA y el acondicionamiento de señal en la aviónica.',
-          'Qué perfil buscan los equipos de hardware para sus prácticas.',
+        name: 'Valentin Aumont',
+        role: 'Client manager de Airbus en Capgemini, exalumno del N7',
+        context: 'Conversamos sobre mi proyecto de hacer un doctorado industrial.',
+        takeaways: [
+          'El doctorado industrial es muy buena idea y las empresas están interesadas en este formato.',
+          'Las habilidades blandas y las relaciones profesionales son muy importantes.',
         ],
       },
       {
-        plan: 'C',
-        profile: 'Doctor CIFRE o profesor investigador en microelectrónica',
-        sector: 'Investigación y enseñanza superior',
-        channel: 'Eventos del N7',
-        questions: [
-          'Cómo se construye un proyecto CIFRE entre una empresa y un laboratorio.',
-          'Cómo se equilibran la investigación, la docencia y el vínculo con la industria.',
-          'Qué recorrido lleva de un doctorado industrial a una plaza de profesor.',
-        ],
+        name: 'Daniel Jaramillo',
+        role: 'Profesor del Departamento de Electrónica, Pontificia Universidad Javeriana',
+        context:
+          'Profesor de mi universidad de origen. Hizo su doctorado en CentraleSupélec, en Francia, en colaboración con la empresa de telecomunicaciones Orange.',
       },
     ],
   },
@@ -395,8 +350,8 @@ const es: PppContent = {
       'Pontificia Universidad Javeriana en Bogotá (2023 a 2026) e INP-ENSEEIHT en Toulouse (2026 a 2028). Esta doble titulación constituye mi movilidad internacional. Sigo abierto a prácticas y oportunidades profesionales en cualquier país.',
   },
   documents: {
-    title: 'Documentos de evaluación',
-    lead: 'Los documentos que acompañan mi candidatura y mi presentación ante el jurado del PPP.',
+    title: 'Documentos',
+    lead: 'Documentos que acompañan mi presentación.',
     open: 'Abrir',
     items: {
       cvEn: { title: 'CV en inglés', text: 'PDF, una página.' },
@@ -404,19 +359,15 @@ const es: PppContent = {
       letterFr: { title: 'Carta de motivación en francés', text: 'Formato según la norma AFNOR NF Z11-001.' },
       letterEn: { title: 'Carta de motivación en inglés', text: 'Modelo adaptable a cada candidatura.' },
       slides: { title: 'Presentación oral del PPP', text: '6 a 8 diapositivas para el jurado de enero.' },
-      reports: { title: 'Informes y evaluaciones', text: 'Informes de laboratorio, de prácticas y de asistencia de docencia.' },
     },
   },
   references: {
-    title: 'Referencias y uso de IA',
+    title: 'Referencias',
     lead: 'Fuentes citadas según la norma IEEE, siguiendo la guía de la biblioteca del N7.',
     summary: 'Ver referencias y nota de transparencia',
     refsTitle: 'Referencias',
     available: 'Disponible en',
     accessed: 'Consultado el',
-    personalTitle: 'Comunicaciones personales',
-    personalText:
-      'Las entrevistas no se incluyen en la lista de referencias: se citan en el texto, con el formato “Nombre. Comunicación personal (DD/MM/AAAA)”.',
     aiTitle: 'Transparencia sobre el uso de IA',
     aiText:
       'La estructura del código de este ePortfolio, así como los borradores de varios textos y traducciones, se elaboraron con la asistencia de Claude (Anthropic), un modelo de IA generativa, utilizado para refactorizar el código, proponer redacciones y traducir entre español, inglés y francés. Revisé, corregí y validé todo el contenido; los datos, los planes y las decisiones son míos.',
@@ -431,12 +382,12 @@ const en: PppContent = {
   meta: {
     title: 'PPP, Personal and Professional Project, Ruslán Domínguez Ivanova',
     description:
-      'Personal and Professional Project of Ruslán Domínguez Ivanova, M1 student at INP-ENSEEIHT: career plans, interviews, mobility and assessment documents.',
+      'Personal and Professional Project of Ruslán Domínguez Ivanova, M1 student at INP-ENSEEIHT: career plans, interviews, mobility and documents.',
   },
   header: {
     eyebrow: 'Career development',
     title: 'Personal and Professional Project',
-    lead: 'My career project, built with the Design Thinking approach of the CAM M1 module: where I am, where I come from and where I want to go.',
+    lead: 'My career project, built with the Design Thinking approach: where I am, where I come from and where I want to go.',
     back: 'Back to the ePortfolio',
     tocLabel: 'On this page',
   },
@@ -477,7 +428,7 @@ const en: PppContent = {
   },
   plans: {
     title: 'Three five-year plans',
-    lead: 'Three possible lives, mapped with the Odyssey Plans exercise: the core path, a real alternative and the long-term dream.',
+    lead: 'Three possible lives: the core path, a real alternative and the long-term dream.',
     labels: { role: 'Role', sector: 'Sector', country: 'Country', milestones: 'Milestones' },
     items: [
       {
@@ -511,15 +462,15 @@ const en: PppContent = {
       {
         key: 'C',
         label: 'Plan C, long-term dream',
-        title: 'CIFRE industrial PhD and university teaching',
-        role: 'CIFRE PhD candidate, then university professor',
+        title: 'CIFRE industrial PhD and teaching at Pontificia Universidad Javeriana',
+        role: 'CIFRE PhD candidate, then professor at my home university',
         sector: 'Semiconductor research and higher education',
-        country: 'France, and open to working abroad',
+        country: 'France for the PhD, Colombia for teaching',
         milestones: [
           { when: '2028', text: 'PFE in a semiconductor R&D team.' },
           { when: '2028 to 2031', text: 'CIFRE PhD with a leading company such as NXP and a partner laboratory.' },
           { when: 'Then', text: 'Industry experience.' },
-          { when: 'Long term', text: 'University professor.' },
+          { when: 'Long term', text: 'Professor at Pontificia Universidad Javeriana, in Bogotá.' },
         ],
         quote:
           'Educating others to unlock their potential and contribute to the world is, to me, the most meaningful profession.',
@@ -527,7 +478,7 @@ const en: PppContent = {
     ],
     self: {
       title: 'Self-awareness',
-      lead: 'Results from the module’s self-assessment tools.',
+      lead: 'Results from my self-assessment tools.',
       typeLabel: 'Personality type',
       type: 'ENFJ-A',
       typeName: 'Protagonist',
@@ -542,57 +493,39 @@ const en: PppContent = {
       reading:
         'A people-oriented, planning-driven profile, consistent with my teaching experience and with Plan C.',
       more: [
-        { label: 'Belbin team roles', status: 'soon' },
         { label: 'Soft skills wheel', status: 'soon' },
       ],
     },
   },
   interviews: {
     title: 'Role model interviews',
-    lead: 'Three interviews with professionals, one per plan, through My Job Glasses, the AIN7 alumni network or N7 events. Each one will be cited as a personal communication.',
-    planLabel: 'Plan',
-    labels: {
-      profile: 'Target profile',
-      sector: 'Sector',
-      channel: 'Planned channel',
-      questions: 'What I want to understand',
-      date: 'Date',
-      takeaways: 'Three key takeaways',
-      impact: 'Impact on my project',
-    },
+    lead: 'Three conversations with professionals, through the AIN7 alumni network, N7 events and my home university.',
+    takeawaysLabel: 'What I learned',
     items: [
       {
-        plan: 'A',
-        profile: 'Mixed-signal circuit design engineer',
-        sector: 'Semiconductors',
-        channel: 'My Job Glasses',
-        questions: [
-          'How a week is split between design, simulation and verification.',
-          'Which skills are expected from a junior mixed-signal engineer.',
-          'How to land a PFE in an integrated circuit design team.',
+        name: 'Former operations director at Airbus',
+        role: 'Head of FAL A350 Leadtime Reduction Platform',
+        context:
+          'We met at an AIN7 event, where I had the chance to interact with her alongside about ten other people.',
+        takeaways: [
+          'What she stressed most was the ability to evolve: knowing yourself, understanding yourself and learning throughout your life.',
+          'Nobody should feel shy about being passionate.',
         ],
       },
       {
-        plan: 'B',
-        profile: 'Avionics hardware engineer',
-        sector: 'Aerospace',
-        channel: 'AIN7 alumni network',
-        questions: [
-          'How reliability and certification requirements shape hardware design.',
-          'What role FPGAs and signal conditioning play in avionics.',
-          'What profile hardware teams look for in interns.',
+        name: 'Valentin Aumont',
+        role: 'Client manager for Airbus at Capgemini, N7 alumnus',
+        context: 'We talked about my plan to pursue an industrial PhD.',
+        takeaways: [
+          'An industrial PhD is a very good idea, and companies are interested in this format.',
+          'Soft skills and professional relationships are very important.',
         ],
       },
       {
-        plan: 'C',
-        profile: 'CIFRE PhD or associate professor in microelectronics',
-        sector: 'Research and higher education',
-        channel: 'N7 events',
-        questions: [
-          'How a CIFRE project is set up between a company and a laboratory.',
-          'How research, teaching and ties with industry are balanced.',
-          'What path leads from an industrial PhD to a professorship.',
-        ],
+        name: 'Daniel Jaramillo',
+        role: 'Professor in the Department of Electronics, Pontificia Universidad Javeriana',
+        context:
+          'A professor at my home university. He completed his PhD at CentraleSupélec, in France, in collaboration with the telecommunications company Orange.',
       },
     ],
   },
@@ -605,8 +538,8 @@ const en: PppContent = {
       'Pontificia Universidad Javeriana in Bogotá (2023 to 2026) and INP-ENSEEIHT in Toulouse (2026 to 2028). This double degree is my international mobility. I remain open to internships and career opportunities in any country.',
   },
   documents: {
-    title: 'Assessment documents',
-    lead: 'The documents supporting my applications and my presentation to the PPP jury.',
+    title: 'Documents',
+    lead: 'Documents that accompany my presentation.',
     open: 'Open',
     items: {
       cvEn: { title: 'CV in English', text: 'PDF, one page.' },
@@ -614,19 +547,15 @@ const en: PppContent = {
       letterFr: { title: 'Cover letter in French', text: 'Formatted to the AFNOR NF Z11-001 standard.' },
       letterEn: { title: 'Cover letter in English', text: 'Template adaptable to each application.' },
       slides: { title: 'PPP oral defence slides', text: '6 to 8 slides for the January jury.' },
-      reports: { title: 'Reports and assessments', text: 'Lab, internship and teaching assistant reports.' },
     },
   },
   references: {
-    title: 'References and AI use',
+    title: 'References',
     lead: 'Sources cited in IEEE format, following the N7 library guidelines.',
     summary: 'Show references and transparency note',
     refsTitle: 'References',
     available: 'Available',
     accessed: 'Accessed',
-    personalTitle: 'Personal communications',
-    personalText:
-      'Interviews are not included in the reference list: they are cited in the text, as “Name. Personal communication (DD/MM/YYYY)”.',
     aiTitle: 'AI transparency note',
     aiText:
       'The code structure of this ePortfolio, as well as drafts of several texts and translations, were produced with the assistance of Claude (Anthropic), a generative AI model, used to refactor the code, suggest wording and translate between Spanish, English and French. I reviewed, corrected and validated all content; the data, plans and decisions are my own.',
@@ -641,12 +570,12 @@ const fr: PppContent = {
   meta: {
     title: 'PPP, Projet Personnel et Professionnel, Ruslán Domínguez Ivanova',
     description:
-      'Projet Personnel et Professionnel de Ruslán Domínguez Ivanova, élève-ingénieur en M1 à l’INP-ENSEEIHT : plans de carrière, entretiens, mobilité et documents d’évaluation.',
+      'Projet Personnel et Professionnel de Ruslán Domínguez Ivanova, élève-ingénieur en M1 à l’INP-ENSEEIHT : plans de carrière, entretiens, mobilité et documents.',
   },
   header: {
     eyebrow: 'Développement de carrière',
     title: 'Projet Personnel et Professionnel',
-    lead: 'Mon projet de carrière, construit avec la démarche Design Thinking du module CAM M1 : où j’en suis, d’où je viens et où je veux aller.',
+    lead: 'Mon projet de carrière, construit avec la démarche Design Thinking : où j’en suis, d’où je viens et où je veux aller.',
     back: 'Retour à l’ePortfolio',
     tocLabel: 'Sur cette page',
   },
@@ -687,7 +616,7 @@ const fr: PppContent = {
   },
   plans: {
     title: 'Trois plans à cinq ans',
-    lead: 'Trois vies possibles, tracées avec l’exercice des Odyssey Plans : la trajectoire principale, une véritable alternative et le rêve à long terme.',
+    lead: 'Trois vies possibles : la trajectoire principale, une véritable alternative et le rêve à long terme.',
     labels: { role: 'Poste', sector: 'Secteur', country: 'Pays', milestones: 'Étapes' },
     items: [
       {
@@ -721,15 +650,15 @@ const fr: PppContent = {
       {
         key: 'C',
         label: 'Plan C, rêve à long terme',
-        title: 'Thèse CIFRE et enseignement universitaire',
-        role: 'Doctorant CIFRE, puis professeur des universités',
+        title: 'Thèse CIFRE et enseignement à la Pontificia Universidad Javeriana',
+        role: 'Doctorant CIFRE, puis professeur dans mon université d’origine',
         sector: 'Recherche en semi-conducteurs et enseignement supérieur',
-        country: 'France, et ouvert à l’étranger',
+        country: 'France pour la thèse, Colombie pour l’enseignement',
         milestones: [
           { when: '2028', text: 'PFE dans une équipe R&D en semi-conducteurs.' },
           { when: '2028 à 2031', text: 'Thèse CIFRE avec un leader comme NXP et un laboratoire partenaire.' },
           { when: 'Ensuite', text: 'Expérience dans l’industrie.' },
-          { when: 'À long terme', text: 'Professeur des universités.' },
+          { when: 'À long terme', text: 'Professeur à la Pontificia Universidad Javeriana, à Bogotá.' },
         ],
         quote:
           'Former les autres pour qu’ils révèlent leur potentiel et contribuent au monde est, pour moi, le métier qui a le plus de sens.',
@@ -737,7 +666,7 @@ const fr: PppContent = {
     ],
     self: {
       title: 'Connaissance de soi',
-      lead: 'Résultats des outils d’auto-évaluation du module.',
+      lead: 'Résultats de mes outils d’auto-évaluation.',
       typeLabel: 'Type de personnalité',
       type: 'ENFJ-A',
       typeName: 'Protagoniste',
@@ -752,57 +681,39 @@ const fr: PppContent = {
       reading:
         'Un profil tourné vers les personnes et la planification, cohérent avec mon expérience d’enseignement et avec le plan C.',
       more: [
-        { label: 'Rôles d’équipe Belbin', status: 'soon' },
         { label: 'Roue des soft skills', status: 'soon' },
       ],
     },
   },
   interviews: {
     title: 'Entretiens avec des professionnels',
-    lead: 'Trois entretiens, un par plan, via My Job Glasses, le réseau des diplômés AIN7 ou les événements du N7. Chacun sera cité comme communication personnelle.',
-    planLabel: 'Plan',
-    labels: {
-      profile: 'Profil recherché',
-      sector: 'Secteur',
-      channel: 'Canal prévu',
-      questions: 'Ce que je veux comprendre',
-      date: 'Date',
-      takeaways: 'Trois enseignements clés',
-      impact: 'Impact sur mon projet',
-    },
+    lead: 'Trois échanges avec des professionnels, grâce au réseau des diplômés AIN7, aux événements du N7 et à mon université d’origine.',
+    takeawaysLabel: 'Ce que j’ai appris',
     items: [
       {
-        plan: 'A',
-        profile: 'Ingénieur conception de circuits à signaux mixtes',
-        sector: 'Semi-conducteurs',
-        channel: 'My Job Glasses',
-        questions: [
-          'Comment une semaine se répartit entre conception, simulation et vérification.',
-          'Quelles compétences sont attendues d’un ingénieur junior en signaux mixtes.',
-          'Comment décrocher un PFE dans une équipe de conception de circuits intégrés.',
+        name: 'Ancienne directrice des opérations chez Airbus',
+        role: 'Head of FAL A350 Leadtime Reduction Platform',
+        context:
+          'Rencontre lors d’un événement de l’AIN7, où j’ai pu échanger avec elle aux côtés d’une dizaine d’autres personnes.',
+        takeaways: [
+          'Elle a surtout insisté sur la capacité à évoluer : se connaître, se comprendre et continuer à apprendre toute la vie.',
+          'Il ne faut pas être timide lorsqu’on est passionné.',
         ],
       },
       {
-        plan: 'B',
-        profile: 'Ingénieur matériel avionique',
-        sector: 'Aéronautique et spatial',
-        channel: 'Réseau des diplômés AIN7',
-        questions: [
-          'Comment les exigences de fiabilité et de certification orientent la conception matérielle.',
-          'Quel rôle jouent les FPGA et le conditionnement de signal en avionique.',
-          'Quel profil les équipes matériel recherchent pour leurs stages.',
+        name: 'Valentin Aumont',
+        role: 'Client manager d’Airbus chez Capgemini, ancien élève du N7',
+        context: 'Nous avons échangé sur mon projet de thèse industrielle.',
+        takeaways: [
+          'La thèse industrielle est une très bonne idée et les entreprises s’y intéressent.',
+          'Les soft skills et les relations professionnelles sont très importantes.',
         ],
       },
       {
-        plan: 'C',
-        profile: 'Docteur CIFRE ou enseignant-chercheur en microélectronique',
-        sector: 'Recherche et enseignement supérieur',
-        channel: 'Événements du N7',
-        questions: [
-          'Comment se construit un projet CIFRE entre une entreprise et un laboratoire.',
-          'Comment s’équilibrent recherche, enseignement et lien avec l’industrie.',
-          'Quel parcours mène d’une thèse industrielle à un poste d’enseignant-chercheur.',
-        ],
+        name: 'Daniel Jaramillo',
+        role: 'Professeur au département d’électronique, Pontificia Universidad Javeriana',
+        context:
+          'Professeur dans mon université d’origine. Il a réalisé sa thèse à CentraleSupélec, en France, en collaboration avec l’entreprise de télécommunications Orange.',
       },
     ],
   },
@@ -815,8 +726,8 @@ const fr: PppContent = {
       'Pontificia Universidad Javeriana à Bogotá (2023 à 2026) et INP-ENSEEIHT à Toulouse (2026 à 2028). Ce double diplôme constitue ma mobilité internationale. Je reste ouvert aux stages et aux opportunités professionnelles dans tous les pays.',
   },
   documents: {
-    title: 'Documents d’évaluation',
-    lead: 'Les documents qui accompagnent mes candidatures et ma présentation devant le jury du PPP.',
+    title: 'Documents',
+    lead: 'Documents qui accompagnent ma présentation.',
     open: 'Ouvrir',
     items: {
       cvEn: { title: 'CV en anglais', text: 'PDF, une page.' },
@@ -824,19 +735,15 @@ const fr: PppContent = {
       letterFr: { title: 'Lettre de motivation en français', text: 'Mise en page selon la norme AFNOR NF Z11-001.' },
       letterEn: { title: 'Lettre de motivation en anglais', text: 'Modèle adaptable à chaque candidature.' },
       slides: { title: 'Support de soutenance du PPP', text: '6 à 8 diapositives pour le jury de janvier.' },
-      reports: { title: 'Rapports et évaluations', text: 'Rapports de TP, de stage et d’assistanat d’enseignement.' },
     },
   },
   references: {
-    title: 'Références et usage de l’IA',
+    title: 'Références',
     lead: 'Sources citées selon la norme IEEE, conformément au guide de la bibliothèque du N7.',
     summary: 'Afficher les références et la note de transparence',
     refsTitle: 'Références',
     available: 'Disponible sur',
     accessed: 'Consulté le',
-    personalTitle: 'Communications personnelles',
-    personalText:
-      'Les entretiens ne figurent pas dans la liste des références : ils sont cités dans le texte, sous la forme « Nom. Communication personnelle (JJ/MM/AAAA) ».',
     aiTitle: 'Note de transparence sur l’IA',
     aiText:
       'La structure du code de cet ePortfolio, ainsi que les brouillons de plusieurs textes et traductions, ont été réalisés avec l’aide de Claude (Anthropic), un modèle d’IA générative, utilisé pour restructurer le code, proposer des formulations et traduire entre l’espagnol, l’anglais et le français. J’ai relu, corrigé et validé l’ensemble du contenu ; les données, les plans et les décisions sont les miens.',

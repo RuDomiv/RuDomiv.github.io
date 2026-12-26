@@ -339,14 +339,6 @@
     color: var(--color-white);
   }
 
-  .pill-count {
-    color: var(--color-ink-2);
-  }
-
-  .pill[aria-pressed='true'] .pill-count {
-    color: rgb(255 255 255 / 0.75);
-  }
-
   .view-btn {
     display: inline-flex;
     align-items: center;
@@ -467,13 +459,16 @@
     font-weight: 600;
   }
 
-  .plan-chip {
+  .interview-num {
     display: inline-flex;
-    border-radius: 980px;
+    height: 2.25rem;
+    width: 2.25rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
     background: var(--color-ink);
     color: var(--color-white);
-    padding: 0.2rem 0.75rem;
-    font-size: 0.8125rem;
+    font-size: 0.9375rem;
     font-weight: 500;
   }
 

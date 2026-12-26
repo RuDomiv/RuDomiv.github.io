@@ -45,7 +45,7 @@ conservan, así que ningún enlace existente se rompe.
 
 El **PPP** tiene página propia en `/es/ppp/`, `/en/ppp/` y `/fr/ppp/`, con seis
 apartados: visión general y elevator pitch, tres planes a cinco años y
-autoconocimiento, entrevistas, movilidad, documentos de evaluación, y
+autoconocimiento, entrevistas, movilidad, documentos, y
 referencias IEEE con la nota de transparencia sobre IA. Su texto vive en
 [`src/i18n/ppp.ts`](src/i18n/ppp.ts).
 
@@ -62,7 +62,6 @@ pasan solos a "Disponible" en la siguiente compilación:
 | `documentos/lettre-motivation-fr.pdf` | Documentos del PPP |
 | `documentos/cover-letter-en.pdf` | Documentos del PPP |
 | `documentos/ppp-soutenance.pdf` | Documentos del PPP |
-| `documentos/rapports.pdf` | Documentos del PPP |
 
 Evita espacios en los nombres: acaban como `%20` en una URL pública. Las rutas
 se cambian en `CV_FILES` ([content.ts](src/i18n/content.ts)) y en
@@ -70,8 +69,8 @@ se cambian en `CV_FILES` ([content.ts](src/i18n/content.ts)) y en
 
 - **Video del pitch:** pega la URL de inserción en `PITCH_VIDEO_URL`
   ([ppp.ts](src/i18n/ppp.ts)).
-- **Entrevistas:** rellena el campo `done` de cada entrevista en `ppp.ts`; la
-  tarjeta pasa sola de "perfil buscado" a "entrevista realizada".
+- **Entrevistas:** se editan en `interviews.items` de `ppp.ts`; `takeaways` es
+  opcional y su bloque solo aparece si tiene contenido.
 - **Retrato:** `foto.jpg`, recortado a 4:5 con `object-fit: cover`.
 
 ## Editar el contenido
@@ -91,11 +90,12 @@ Convenciones de redacción:
 
 Datos que **no** deben entrar al sitio (ver brief, sección 6): fecha de
 nacimiento, dirección, teléfono, número de cédula o identificadores oficiales,
-y nombres propios de terceros.
+y nombres propios de terceros, salvo los entrevistados del PPP que Ruslán
+decidió nombrar.
 
 ## Proyectos: filtros, vistas y detalle STAR
 
-Los nueve proyectos se muestran siempre en el HTML. Encima hay filtros por área
+Todos los proyectos se muestran siempre en el HTML. Encima hay filtros por área
 (`Analógico y señal mixta`, `Embebidos e IoT`, `FPGA y DSP`) y un conmutador
 cuadrícula o lista. Cada tarjeta abre un `<dialog>` modal con el desarrollo
 STAR (situación, tarea, acción, resultado, herramientas y, si existe,
@@ -203,12 +203,12 @@ ahí `SITE` si usas un dominio propio.
 
 Marcados en el código con `TODO(Ruslán)`:
 
-- Subir las cartas de motivación, las diapositivas del jurado y los informes
+- Subir las cartas de motivación y las diapositivas del PPP
   (ver tabla de `public/`). Los CV en inglés y francés ya están.
 - Grabar el elevator pitch y pegar su URL en `PITCH_VIDEO_URL`.
-- Realizar las tres entrevistas y completar `done` en ppp.ts.
+- Añadir los aprendizajes de la entrevista con Daniel Jaramillo en ppp.ts.
 - Revisar los STAR de los proyectos (situación, tarea y resultado se redactaron
   a partir de las descripciones existentes) y añadir cifras o aprendizajes.
 - Añadir fotos, esquemas y repositorios en `PROJECT_MEDIA`.
-- Definir el compromiso RSE en el N7 y los resultados Belbin y rueda de soft skills.
+- Definir el compromiso RSE en el N7 y la rueda de soft skills.
 - Revisar las fechas de consulta de las referencias IEEE.

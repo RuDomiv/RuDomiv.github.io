@@ -11,9 +11,8 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = PPP_CONTENT[lang].documents;
-const toc = PPP_CONTENT[lang].toc;
 
-const ORDER: DocumentKey[] = ['cvEn', 'cvFr', 'letterFr', 'letterEn', 'slides', 'reports'];
+const ORDER: DocumentKey[] = ['cvEn', 'cvFr', 'letterFr', 'letterEn', 'slides'];
 
 // Una tarjeta solo enlaza si su archivo existe; si no, queda como pendiente.
 const docs = ORDER.map((key) => {
@@ -23,7 +22,7 @@ const docs = ORDER.map((key) => {
 });
 ---
 
-<Section id="documents" eyebrow={`05, ${toc.documents}`} title={t.title} lead={t.lead} class="bg-surface">
+<Section id="documents" eyebrow="05" title={t.title} lead={t.lead} class="bg-surface">
   <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
     {
       docs.map((doc) => (

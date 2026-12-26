@@ -18,23 +18,18 @@ interface Props {
 const { lang, level = 2, class: cls } = Astro.props;
 const t = CONTENT[lang].projects;
 const close = t.close;
-const total = t.items.length;
 const CardHeading = level === 2 ? 'h3' : 'h4';
 
-const counts = Object.fromEntries(
-  PROJECT_CATEGORIES.map((cat) => [cat, PROJECT_CATEGORY_OF.filter((c) => c === cat).length])
-) as Record<(typeof PROJECT_CATEGORIES)[number], number>;
-
 const filters = [
-  { key: 'all', label: t.filters.all, count: total },
-  ...PROJECT_CATEGORIES.map((cat) => ({ key: cat, label: t.filters[cat], count: counts[cat] })),
+  { key: 'all', label: t.filters.all },
+  ...PROJECT_CATEGORIES.map((cat) => ({ key: cat, label: t.filters[cat] })),
 ];
 
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
 <!--
-  Los nueve proyectos viajan siempre en el HTML: buscadores y lectores de
+  Todos los proyectos viajan siempre en el HTML: buscadores y lectores de
   pantalla los ven todos. Encima, dos grupos de botones conmutables
   (aria-pressed): filtro por area y vista en cuadricula o en lista compacta.
   Cada tarjeta abre un <dialog> modal con el desarrollo STAR completo; el
@@ -57,7 +52,6 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
               aria-pressed={filter.key === 'all' ? 'true' : 'false'}
             >
               {filter.label}
-              <span class="pill-count tnum">({filter.count})</span>
             </button>
           ))
         }
@@ -84,7 +78,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       </div>
     </div>
 
-    <p class="sr-only" role="status" aria-live="polite" data-projects-status data-template={t.statusText} data-total={total}>
+    <p class="sr-only" role="status" aria-live="polite" data-projects-status data-template={t.statusText}>
     </p>
 
     <ol class="projects-grid" data-projects-list data-stagger>

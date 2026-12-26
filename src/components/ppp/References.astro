@@ -9,11 +9,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = PPP_CONTENT[lang].references;
-const toc = PPP_CONTENT[lang].toc;
 ---
 
 <!-- Plegado por defecto con <details>: nativo, accesible por teclado y sin JS. -->
-<Section id="references" eyebrow={`06, ${toc.references}`} title={t.title} lead={t.lead}>
+<Section id="references" eyebrow="06" title={t.title} lead={t.lead}>
   <details class="refs" data-reveal>
     <summary>{t.summary}</summary>
 
@@ -47,11 +46,7 @@ const toc = PPP_CONTENT[lang].toc;
         </ol>
       </div>
 
-      <div class="space-y-10">
-        <div>
-          <h3 class="text-[1.125rem]">{t.personalTitle}</h3>
-          <p class="mt-3 text-[1rem] leading-[1.65] text-ink-2">{t.personalText}</p>
-        </div>
+      <div>
         <div>
           <h3 class="text-[1.125rem]">{t.aiTitle}</h3>
           <p class="mt-3 text-[1rem] leading-[1.65] text-ink-2">{t.aiText}</p>
